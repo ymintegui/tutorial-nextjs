@@ -214,6 +214,7 @@ export function GET() {
   const rutas = obtenerFichas();
   return Response.json({ total: rutas.length, rutas });
 }</code></pre></div>
+<p>Es el mismo modelo de mensajes del protocolo HTTP visto en la asignatura: el cliente envía una petición con un método, y <code>GET</code> es el que se usa para obtener un recurso (UNIR, s. f.-d). Visto desde la arquitectura orientada a servicios, la aplicación actúa como proveedora de un servicio que cualquier consumidor puede usar a través de la red sin conocer cómo está hecha por dentro (UNIR, s. f.-c).</p>
 <p>Con la exportación estática solo se admite <code>GET</code>, que se ejecuta una vez al compilar y se guarda como fichero (Vercel, s. f.-g). El resultado es un JSON con las seis rutas:</p>
 <figure>
   <img src="img/app-json.webp" alt="El navegador muestra el JSON con total 6 y la lista de rutas con slug, título, resumen y demás campos" width="1280" height="800" loading="lazy">
