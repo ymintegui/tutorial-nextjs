@@ -1,0 +1,45 @@
+1:"$Sreact.fragment"
+2:"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js"
+3:I[22016,["$2"],""]
+4:I[5500,["$2"],"Image"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[52620,["$2"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+18:I[27201,["$2"],"IconMark"]
+:HL["/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","style"]
+9:X
+c:X
+c:C
+10:T7ce,<p>Tolosa es la villa donde nace este blog, y la mejor manera de conocerla es un sábado por la mañana. Desde hace siglos, ese día el centro se convierte en un gran mercado repartido en tres plazas, uno de los más conocidos del País Vasco.</p>
+<h2>Las tres plazas del mercado</h2>
+<ul>
+<li><strong>El Tinglado (Zerkausia).</strong> Construido entre 1899 y 1900 junto al río Oria, con arcos de medio punto. Aquí se venden los productos de los caseríos de la comarca: verduras, frutas, huevos, pan y, según la temporada, alubias, piparras o las primeras setas.</li>
+<li><strong>La plaza Verdura.</strong> Durante el mercado se llena de flores, plantas y semillas.</li>
+<li><strong>La plaza Euskal Herria.</strong> Una plaza neoclásica del siglo XIX de 50 metros por lado, donde se ponen los puestos de productos de fuera y textiles.</li>
+</ul>
+<h2>Qué ver en el paseo</h2>
+<p>El casco histórico se recorre a pie en poco tiempo. Merecen una parada la <strong>iglesia de Santa María</strong>, la segunda más grande de Gipuzkoa, levantada tras el incendio de 1503; el <strong>puente de Navarra</strong>, una de las vistas más conocidas de la villa, y el <strong>convento de Santa Clara</strong>, de 1666, al otro lado del río.</p>
+<p>En la plaza Euskal Herria, el antiguo Palacio de Justicia acoge hoy el <strong>TOPIC</strong>, el Centro Internacional del Títere, con un museo de marionetas de todo el mundo.</p>
+<h2>Consejo práctico</h2>
+<p>El mercado empieza a las 8:30. La oficina de turismo organiza cada sábado a las 11:00 una visita guiada por el mercado, con reserva previa.</p>
+<p><strong>Fuentes:</strong> <a href="https://turismoa.tolosa.eus/es/planes/mercado-tolosa">Tolosa Turismoa, el mercado</a>, <a href="https://turismoa.tolosa.eus/es/ver/tolosa-y-su-arquitectura/plaza-euskal-herria">Tolosa Turismoa, arquitectura</a> y <a href="https://turismo.euskadi.eus/es/patrimonio-cultural/mercado-del-tinglado-o-zerkausia/aa30-12375/es/">Turismo Euskadi, el Tinglado</a>.</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"ruta","children":[["$","header",null,{"className":"contenedor ruta__cabecera","children":[["$","$L3",null,{"href":"/rutas/","className":"volver","children":"← Todas las rutas"}],["$","p",null,{"className":"antetitulo","children":["Tolosa"," · ","21 de noviembre de 2026"]}],["$","h1",null,{"children":"Tolosa en sábado: mercado y casco histórico"}],["$","p",null,{"className":"entradilla","children":"Un paseo por la antigua capital de Gipuzkoa siguiendo sus tres plazas de mercado, junto al río Oria."}]]}],["$","figure",null,{"className":"contenedor ruta__foto","children":[["$","div",null,{"className":"ruta__marco","children":["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/tolosa.jpg","alt":"Arcos del mercado del Tinglado de Tolosa junto al río Oria, con el puente de Navarra al fondo","fill":true,"priority":true,"sizes":"(max-width: 1100px) 100vw, 1100px"}]}],["$","figcaption",null,{"children":["Foto: ",["$","a",null,{"href":"https://commons.wikimedia.org/wiki/File:Tolosa_-_Mercado_del_Tinglado_-_Zerkausia_01.jpg","children":"Basotxerri"}]," (","CC BY-SA 4.0","), Wikimedia Commons"]}]]}],["$","div",null,{"className":"contenedor ruta__cuerpo","children":[["$","aside",null,{"className":"ficha","aria-label":"Ficha de la ruta","children":[["$","dl",null,{"children":[["$","dt",null,{"children":"Distancia"}],["$","dd",null,{"children":"2,5 km"}],["$","dt",null,{"children":"Tiempo"}],["$","dd",null,{"children":"1 h 30 min - 2 h"}],["$","dt",null,{"children":"Dificultad"}],["$","dd",null,{"children":"Baja"}],["$","dt",null,{"children":"Inicio"}],["$","dd",null,{"children":"Plaza Zaharra (oficina de turismo)"}]]}],["$","ul",null,{"className":"etiquetas","children":[["$","li","tolosa",{"children":["$","$L3",null,{"href":"/etiquetas/tolosa/","children":["#","tolosa"]}]}],["$","li","mercado",{"children":["$","$L3",null,{"href":"/etiquetas/mercado/","children":["#","mercado"]}]}],["$","li","historia",{"children":["$","$L3",null,{"href":"/etiquetas/historia/","children":["#","historia"]}]}]]}]]}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$10"}}]]}]]}],null,"$L11"]}],"p":"$@12","v":null,"s":"$9"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"tolosa-mercado","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@e","v":"$c","s":"$9"},"c":"$Qf"}]]
+a:[["children",{"s":"rutas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","precedence":"next"}],["$","script","script-0",{"src":"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js","async":true}]],["$","html",null,{"lang":"es","className":"YakJWW_variable YcAd6G_variable","children":["$","body",null,{"children":[["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"contenedor cabecera__fila","children":[["$","$L3",null,{"href":"/","className":"marca","children":[["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/icono.svg","alt":"","width":36,"height":36}],["$","span",null,{"children":"Gipuzkoa a pie"}]]}],["$","nav",null,{"aria-label":"Principal","children":["$","ul",null,{"className":"menu","children":[["$","li","/",{"children":["$","$L3",null,{"href":"/","children":"Inicio"}]}],["$","li","/rutas/",{"children":["$","$L3",null,{"href":"/rutas/","children":"Rutas"}]}],["$","li","/etiquetas/",{"children":["$","$L3",null,{"href":"/etiquetas/","children":"Etiquetas"}]}],["$","li","/sobre/",{"children":["$","$L3",null,{"href":"/sobre/","children":"Sobre la app"}]}]]}]}]]}]}],["$","main",null,{"id":"contenido","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"contenedor bloque texto","children":[["$","h1",null,{"children":"Ruta no encontrada"}],["$","p",null,{"children":"La página que buscas no existe o ha cambiado de dirección."}],["$","p",null,{"children":["$","$L3",null,{"href":"/rutas/","className":"boton","children":"Ver todas las rutas"}]}]]}],[]]}]}],["$","footer",null,{"className":"pie","children":["$","div",null,{"className":"contenedor","children":[["$","p",null,{"children":"Aplicación de ejemplo del tutorial de Next.js · Desarrollo de Aplicaciones en Red (UNIR). Textos procedentes del blog «Gipuzkoa a pie» (Actividad 1)."}],["$","p",null,{"children":"Fotografías de Wikimedia Commons con licencia libre; la autoría figura en cada ruta."}]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tolosa en sábado: mercado y casco histórico · Gipuzkoa a pie"}],["$","meta","1",{"name":"description","content":"Un paseo por la antigua capital de Gipuzkoa siguiendo sus tres plazas de mercado, junto al río Oria."}],["$","link","2",{"rel":"icon","href":"/tutorial-nextjs/demo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"5vZwdJvTcorp18o-axOvD"}
+1b:I[97367,["$2"],"OutletBoundary"]
+11:["$","$L1b",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+9:300
+1c:null
+1a:true
+9:C
+e:"$undefined"
+b:"$undefined"
+8:"$undefined"
+19:"$undefined"
+12:"$undefined"

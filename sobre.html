@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre este tutorial · Next.js paso a paso</title>
+  <meta name="description" content="Decisiones de diseño, estructura de ficheros, recursos y declaración del uso de inteligencia artificial.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Cierre</p>
+<h1>Sobre este tutorial</h1>
+<p class="entradilla">Esta página explica cómo está hecho el propio tutorial: su estructura, las decisiones de diseño y los recursos utilizados. Recoge también, de forma explícita, cómo se ha usado la inteligencia artificial.</p>
+
+<h2 id="estructura">Estructura de ficheros</h2>
+<div class="arbol">tutorial-nextjs/
+├── index.html … sobre.html   <span class="com">← 14 páginas HTML</span>
+├── css/estilo.css            <span class="com">← una sola hoja de estilos</span>
+├── js/menu.js                <span class="com">← componentes comunes (menú, paginación, volver arriba…)</span>
+├── img/                      <span class="com">← capturas reales y favicon</span>
+├── demo/                     <span class="com">← aplicación de ejemplo compilada</span>
+├── codigo/                   <span class="com">← código fuente de los dos proyectos</span>
+└── .nojekyll</div>
+
+<h2 id="modularidad">Navegación modular</h2>
+<p>En la Actividad 1 el menú de etiquetas se repetía en cada plantilla. Aquí se ha buscado lo contrario: <strong>la lista de páginas existe en un único sitio</strong>, el array <code>PAGINAS</code> de <code>js/menu.js</code>. A partir de ella se generan en todas las páginas el menú lateral, la barra del móvil, los enlaces «anterior / siguiente» y las tarjetas del índice. Añadir una sección nueva supone crear su HTML y escribir una línea en ese array.</p>
+<p>El mismo fichero añade los elementos de navegación que se repiten:</p>
+<ul>
+  <li><strong>Botón de volver arriba</strong>, que aparece al bajar 500 píxeles.</li>
+  <li><strong>Barra de progreso de lectura</strong> en el borde superior.</li>
+  <li><strong>Anclas en los títulos</strong> (#) para enlazar a una sección concreta.</li>
+  <li><strong>Botón Copiar</strong> en los bloques de código; en los de terminal copia solo las órdenes.</li>
+  <li><strong>Tema claro u oscuro</strong>, que respeta la preferencia del sistema y recuerda la elección.</li>
+</ul>
+<p>Si el navegador no ejecuta JavaScript, cada página incluye una lista de enlaces de respaldo dentro de <code>&lt;noscript&gt;</code>, de modo que el tutorial sigue siendo navegable.</p>
+
+<h2 id="estilo">Decisiones de estilo</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Decisión</th><th>Motivo</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Menú lateral fijo</strong> y contenido a la derecha</td><td>Es el formato habitual de la documentación técnica: siempre se ve en qué sección se está y cuánto queda. En pantallas de menos de 960 píxeles se convierte en un panel que se abre con el botón «Menú».</td></tr>
+    <tr><td><strong>Ancho de texto limitado a 72 caracteres</strong></td><td>Las líneas largas cansan. Las tablas y el código pueden ocupar más y tienen desplazamiento propio.</td></tr>
+    <tr><td><strong>Cabinet Grotesk</strong> para títulos y <strong>Satoshi</strong> para el texto</td><td>Dos sans serif modernas, legibles y menos vistas que Roboto u Open Sans. La primera tiene más carácter en tamaños grandes; la segunda es cómoda en párrafos largos.</td></tr>
+    <tr><td><strong>JetBrains Mono</strong> para el código</td><td>Diferencia bien caracteres parecidos (0/O, 1/l) y está pensada para leer código.</td></tr>
+    <tr><td><strong>Fondo crema y un solo color de acento</strong> (verde azulado)</td><td>Un fondo ligeramente cálido es menos duro que el blanco puro. Un único color de acento marca enlaces, la página actual y los pasos sin competir con el contenido.</td></tr>
+    <tr><td><strong>Bloques de código oscuros</strong></td><td>Se distinguen de un vistazo del texto. Los de terminal llevan los tres puntos de ventana y el símbolo <code>$</code> para no confundir órdenes con código.</td></tr>
+    <tr><td><strong>Avisos de colores</strong> (nota, aviso, error)</td><td>Separan la información secundaria del hilo principal sin interrumpirlo.</td></tr>
+    <tr><td><strong>Capturas reales</strong> con borde y sombra suave</td><td>Muestran exactamente lo que debe verse y se separan visualmente del fondo.</td></tr>
+    <tr><td><strong>Variables CSS</strong> para todos los colores</td><td>El tema oscuro solo redefine las variables, sin duplicar reglas.</td></tr>
+  </tbody>
+</table></div>
+<p>La hoja <code>css/estilo.css</code> está dividida en siete bloques comentados (variables, base, estructura, menú, contenido, componentes y móvil) para que sea fácil localizar cada regla.</p>
+
+<h2 id="accesibilidad">Accesibilidad</h2>
+<ul>
+  <li>Enlace «Saltar al contenido» como primer elemento para quien navega con teclado.</li>
+  <li>Etiquetas semánticas (<code>aside</code>, <code>main</code>, <code>nav</code>, <code>figure</code>) y página actual marcada con <code>aria-current</code>.</li>
+  <li>Texto alternativo descriptivo en todas las capturas.</li>
+  <li>Contorno visible al enfocar con el teclado y respeto de la opción de reducir animaciones.</li>
+</ul>
+
+<h2 id="ia">Uso de inteligencia artificial</h2>
+<div class="nota">
+  <span class="nota__titulo">Declaración</span>
+  <p>En la elaboración de esta actividad se ha utilizado un asistente de inteligencia artificial (Perplexity) como apoyo para organizar la estructura del tutorial, generar un primer borrador de los textos, del código de ejemplo y de las hojas de estilo, y comprobar el funcionamiento de las órdenes.</p>
+  <p>Todo el contenido se ha revisado, probado y adaptado por la autora. Las órdenes, salidas de terminal y capturas proceden de ejecuciones reales de Next.js 16.5.1, y los datos técnicos se han contrastado con la documentación oficial citada en las <a href="referencias.html">referencias</a>. Los textos de las rutas proceden del blog de la Actividad 1.</p>
+</div>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

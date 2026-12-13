@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9. Conclusiones · Next.js paso a paso</title>
+  <meta name="description" content="Valoración de Next.js frente a un generador estático como Jekyll.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Cierre</p>
+<h1>9. Conclusiones</h1>
+<p class="entradilla">Rehacer el mismo blog con dos herramientas distintas permite valorar Next.js con algo concreto y no solo con su lista de funciones.</p>
+
+<h2 id="aprendido">Qué se ha visto</h2>
+<ul>
+  <li>Next.js se instala por proyecto con npm y solo necesita Node.js 20.9 o superior. No requiere base de datos ni servidor propio si la web se exporta como estática.</li>
+  <li>El enrutado por carpetas hace que la estructura del proyecto se lea como el mapa de la web: <code>app/rutas/[slug]/page.tsx</code> es, literalmente, «la ficha de cada ruta».</li>
+  <li>La separación entre Server y Client Components es la idea central y también la fuente del error más instructivo del tutorial: el código que lee ficheros no puede llegar al navegador.</li>
+  <li>Con <code>output: "export"</code> la misma aplicación se publica gratis en GitHub Pages, siempre que se tengan en cuenta <code>basePath</code>, las imágenes y el fichero <code>.nojekyll</code>.</li>
+</ul>
+
+<h2 id="comparacion">Jekyll y Next.js con el mismo contenido</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Aspecto</th><th>Jekyll (Actividad 1)</th><th>Next.js (Actividad 2)</th></tr></thead>
+  <tbody>
+    <tr><td>Lenguaje de plantillas</td><td>Liquid dentro de HTML</td><td>JSX dentro de TypeScript</td></tr>
+    <tr><td>Contenido</td><td>Markdown en <code>_posts/</code></td><td>El mismo Markdown en <code>contenido/</code></td></tr>
+    <tr><td>Partes comunes</td><td><code>_includes</code> y <code>_layouts</code></td><td>Componentes y <code>layout.tsx</code></td></tr>
+    <tr><td>Interactividad</td><td>JavaScript aparte, a mano</td><td>Client Components con estado</td></tr>
+    <tr><td>Datos para otras apps</td><td>No previsto</td><td>Route Handler con JSON</td></tr>
+    <tr><td>Compilación</td><td>La hace GitHub Pages</td><td>En local (o con GitHub Actions)</td></tr>
+    <tr><td>Curva de aprendizaje</td><td>Baja</td><td>Media: exige JavaScript y React</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="valoracion">Valoración</h2>
+<p>Para un blog sencillo, Jekyll sigue siendo más rápido de montar: no hay que compilar en local y GitHub Pages lo entiende sin configuración. Next.js compensa en cuanto la web necesita algo más que mostrar texto. En el ejemplo, el buscador instantáneo, las páginas de etiquetas generadas a partir de los datos y la API JSON habrían requerido en Jekyll código adicional o complementos, mientras que aquí salen del propio modelo del framework.</p>
+<p>Su principal inconveniente es la velocidad a la que cambia. Entre la guía en español usada como lectura complementaria, escrita en 2021 con el sistema <code>pages/</code>, y la versión 16.5 hay diferencias importantes: el App Router, los Server Components, <code>params</code> como promesa o el layout raíz obligatorio. Por eso conviene trabajar siempre con la documentación oficial de la versión instalada, que Next.js 16.5 incluye dentro de <code>node_modules/next/dist/docs</code>.</p>
+<p>Como resultado, la aplicación «Gipuzkoa a pie» queda preparada para crecer: añadir una ruta es añadir un fichero Markdown y una foto, y cambiar los ficheros por una base de datos solo afectaría a <code>lib/rutas.ts</code>.</p>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

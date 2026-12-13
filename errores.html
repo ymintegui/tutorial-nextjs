@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8. Errores frecuentes · Next.js paso a paso</title>
+  <meta name="description" content="Errores reales de Next.js encontrados durante el tutorial y cómo resolverlos.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Aplicación de ejemplo</p>
+<h1>8. Errores frecuentes</h1>
+<p class="entradilla">Los cinco primeros errores aparecieron de verdad mientras se preparaba el tutorial y se recogen con su mensaje original, la causa y la solución aplicada. El último se evitó de antemano siguiendo la documentación.</p>
+
+<h2 id="fs-cliente">«does not support external modules (request: node:fs)»</h2>
+<p><strong>Cuándo ocurrió:</strong> en la primera compilación de la aplicación de ejemplo.</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm run build</span>
+&gt; Build error occurred
+Error: Turbopack build failed with 1 error:
+./components/FiltroRutas.tsx
+Error: Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/components/FiltroRutas.tsx [app-client] (ecmascript)
+
+Caused by:
+- the chunking context (unknown) does not support external modules (request: node:fs)
+
+Debug info:
+- An error occurred while generating the chunk item [project]/components/FiltroRutas.tsx [app-client] (ecmascript)
+- Execution of &lt;MergedEcmascriptModule as EcmascriptChunkPlaceable&gt;::chunk_item_content failed
+- Execution of *EcmascriptChunkItemContent::new failed
+- Execution of EcmascriptModuleContent::new_merged failed
+- the chunking context (unknown) does not support external modules (request: node:fs)
+
+Import trace:
+  Server Component:
+    ./components/FiltroRutas.tsx
+    ./app/rutas/page.tsx</code></pre></div>
+<p><strong>Causa:</strong> <code>FiltroRutas</code> es un Client Component e importaba <code>TarjetaRuta</code>, que a su vez importaba la función <code>conBase</code> de <code>lib/rutas.ts</code>. Ese fichero usa <code>fs</code> para leer el disco, y <code>fs</code> no existe en el navegador. Aunque <code>conBase</code> no lee ningún fichero, al importar el módulo se arrastraba el módulo entero.</p>
+<p><strong>Solución:</strong> separar las utilidades que sirven en los dos lados en <code>lib/base.ts</code>, e importar de <code>lib/rutas.ts</code> solo el tipo con <code>import type</code>, que desaparece al compilar:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>components/TarjetaRuta.tsx (antes → después)</span></div><pre><code>// Antes
+import { conBase, type Ruta } from "@/lib/rutas";
+
+// Después
+import { conBase } from "@/lib/base";
+import type { Ruta } from "@/lib/rutas"; // solo el tipo: no arrastra "fs" al navegador</code></pre></div>
+<p><strong>Lección:</strong> la línea <code>Import trace</code> del mensaje indica el camino por el que el código de servidor llega al cliente. Conviene leerla de abajo arriba.</p>
+
+<h2 id="sin-layout">«page.js doesn't have a root layout»</h2>
+<p><strong>Cuándo ocurrió:</strong> en el «Hola Mundo», al crear solo <code>app/page.js</code> (figura 3.1).</p>
+<p><strong>Causa:</strong> el App Router necesita siempre <code>app/layout.js</code> con <code>&lt;html&gt;</code> y <code>&lt;body&gt;</code>.</p>
+<p><strong>Solución:</strong> crear el layout raíz, como en la <a href="hola-mundo.html#layout">sección 3</a>.</p>
+
+<h2 id="start-export">«"next start" does not work with "output: export"»</h2>
+<p><strong>Cuándo ocurrió:</strong> al intentar probar la versión compilada de la aplicación de ejemplo.</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm start</span>
+▲ Next.js 16.5.1
+- Local:         http://localhost:3000
+- Network:       http://169.254.0.21:3000
+✓ Ready in 131ms
+✓ Running next.config.ts took 49ms
+Error: "next start" does not work with "output: export" configuration. Use "npx serve@latest out" instead.</code></pre></div>
+<p><strong>Causa:</strong> con exportación estática no hay servidor de Next.js; el resultado son ficheros sueltos en <code>out/</code>.</p>
+<p><strong>Solución:</strong> servir la carpeta con cualquier servidor estático. En el ejemplo, <code>npm run preview</code>.</p>
+
+<h2 id="puerto">«EADDRINUSE: address already in use :::3000»</h2>
+<p><strong>Cuándo ocurrió:</strong> al lanzar <code>npm start</code> con <code>npm run dev</code> todavía abierto en otra terminal.</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm start</span>
+&gt; gipuzkoa-a-pie-next@0.1.0 start
+&gt; next start
+⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000</code></pre></div>
+<p><strong>Solución:</strong> parar el otro servidor con <kbd>Ctrl</kbd> + <kbd>C</kbd> o usar otro puerto: <code>npm start -- -p 3001</code>.</p>
+
+<h2 id="json-sin-extension">La API se descargaba como fichero sin extensión</h2>
+<p><strong>Cuándo ocurrió:</strong> en la primera versión, el Route Handler estaba en <code>app/api/rutas/route.ts</code>. Al exportar, Next.js generó un fichero llamado <code>out/api/rutas</code>, sin extensión. Un servidor estático no sabe qué tipo de contenido es y puede ofrecerlo como descarga en lugar de mostrar el JSON.</p>
+<p><strong>Solución:</strong> renombrar la carpeta a <code>app/api/rutas.json/</code>. El fichero generado pasa a ser <code>out/api/rutas.json</code> y se sirve como JSON en cualquier alojamiento.</p>
+
+<h2 id="imagenes-basepath">Imágenes rotas al publicar en una subcarpeta</h2>
+<p><strong>Por qué se previno:</strong> con <code>basePath</code>, los enlaces de <code>Link</code> se corrigen solos, pero el atributo <code>src</code> de <code>next/image</code> no (Vercel, s. f.-f).</p>
+<p><strong>Solución:</strong> la función <code>conBase()</code> de <code>lib/base.ts</code> antepone la subcarpeta a todas las imágenes.</p>
+
+<h2 id="tabla">Resumen</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead>
+  <tbody>
+    <tr><td>Falla el build con <code>node:fs</code></td><td>Código de servidor importado en un Client Component</td><td>Separar módulos y usar <code>import type</code></td></tr>
+    <tr><td>Error de layout raíz</td><td>Falta <code>app/layout</code></td><td>Crearlo con <code>html</code> y <code>body</code></td></tr>
+    <tr><td><code>next start</code> no arranca</td><td><code>output: "export"</code></td><td>Servir <code>out/</code> con un servidor estático</td></tr>
+    <tr><td>Puerto ocupado</td><td>Otro servidor en el 3000</td><td>Pararlo o usar <code>-p</code></td></tr>
+    <tr><td>API sin tipo de contenido</td><td>Carpeta sin extensión</td><td>Llamarla <code>rutas.json</code></td></tr>
+    <tr><td>Web sin estilos en GitHub Pages</td><td>Jekyll ignora <code>_next/</code></td><td>Fichero <code>.nojekyll</code></td></tr>
+  </tbody>
+</table></div>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

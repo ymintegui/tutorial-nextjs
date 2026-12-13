@@ -1,0 +1,7 @@
+:HL["/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","style"]
+:HL["/tutorial-nextjs/demo/_next/static/media/37118adc619b7803-s.p.3kq6k02b2ysv1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tutorial-nextjs/demo/_next/static/media/77325a6a4c36b5c4-s.p.201ddt4no241u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"etiqueta","t":"d","k":"pasaia","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"etiquetas","h":262240,"c":"$Q2"}]]
+0:{"b":"5vZwdJvTcorp18o-axOvD","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

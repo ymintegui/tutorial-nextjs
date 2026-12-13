@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1. Justificación · Next.js paso a paso</title>
+  <meta name="description" content="Para qué sirve Next.js, en qué tipo de aplicaciones se usa, con qué lenguajes trabaja y qué conocimientos previos hacen falta.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Empezar</p>
+<h1>1. Justificación</h1>
+<p class="entradilla">Antes de instalar nada conviene saber qué problema resuelve Next.js, en qué proyectos tiene sentido y qué hay que dominar para seguir el tutorial sin perderse.</p>
+
+<h2 id="que-es">¿Qué es Next.js?</h2>
+<p>Next.js es un <strong>framework de código abierto para crear aplicaciones web con React</strong>. React es una biblioteca de JavaScript que sirve para construir interfaces a base de componentes, pero por sí sola no decide cómo se organizan las páginas, cómo se generan en el servidor o cómo se prepara el proyecto para publicarlo. Next.js añade esas piezas: enrutado, renderizado en el servidor, optimización de imágenes y fuentes, compilación para producción y un servidor de desarrollo.</p>
+<p>Lo creó la empresa ZEIT, hoy Vercel, que lo publicó como proyecto libre el 25 de octubre de 2016 con la idea de hacer aplicaciones React renderizadas en el servidor sin configuración previa (Vercel, 2016). Desde entonces lo mantienen Vercel y la comunidad, con licencia MIT.</p>
+
+<p>En español, Sanchez (2021) publicó en freeCodeCamp una introducción que recorre la documentación oficial y sirve de lectura complementaria, aunque se basa en una versión anterior con el sistema de rutas <code>pages/</code>.</p>
+
+<h2 id="para-que-sirve">¿Para qué sirve?</h2>
+<p>Su utilidad principal es que una misma herramienta cubre todo el recorrido de una web moderna:</p>
+<ul>
+  <li><strong>Generar páginas en el servidor o durante la compilación</strong>, de modo que el navegador recibe HTML ya preparado. Esto mejora la velocidad de la primera carga y facilita que los buscadores lean el contenido.</li>
+  <li><strong>Organizar las páginas con carpetas</strong>: la estructura de directorios es el mapa de la web, sin ficheros de rutas aparte.</li>
+  <li><strong>Mezclar contenido estático e interactivo</strong>: una página puede leerse de ficheros o de una base de datos en el servidor y tener, a la vez, partes que reaccionan a lo que hace la persona usuaria.</li>
+  <li><strong>Crear una pequeña API</strong> en el mismo proyecto, con ficheros que responden a peticiones HTTP.</li>
+  <li><strong>Exportar una web estática</strong> que se puede alojar en cualquier servidor, incluido GitHub Pages, que es lo que se hace en este tutorial.</li>
+</ul>
+
+<h2 id="aplicaciones">¿En qué tipo de aplicaciones se usa?</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Tipo de proyecto</th><th>Por qué encaja Next.js</th></tr></thead>
+  <tbody>
+    <tr><td>Blogs, documentación y webs corporativas</td><td>Las páginas se generan una vez y se sirven muy rápido; el contenido puede vivir en Markdown o en un gestor de contenidos.</td></tr>
+    <tr><td>Tiendas en línea</td><td>Combina fichas de producto generadas en el servidor (buenas para el posicionamiento) con carrito y pago interactivos.</td></tr>
+    <tr><td>Paneles y aplicaciones con usuarios</td><td>Las consultas a la base de datos y las credenciales se quedan en el servidor y no llegan al navegador.</td></tr>
+    <tr><td>Interfaces de inteligencia artificial</td><td>Permite enviar la respuesta por partes (<em>streaming</em>) mientras se genera.</td></tr>
+  </tbody>
+</table></div>
+<p>La página oficial de casos de uso recoge webs de empresas como Sonos o Zapier construidas con el framework (Vercel, s. f.-b).</p>
+
+<h2 id="lenguajes">¿Con qué lenguajes trabaja?</h2>
+<ul>
+  <li><strong>JavaScript o TypeScript</strong> para la lógica y los componentes. TypeScript es la opción por defecto de <code>create-next-app</code> y es la que usa la aplicación de ejemplo; el «Hola Mundo» se hace en JavaScript para que se vea que los dos sirven.</li>
+  <li><strong>JSX</strong>, la sintaxis de React que permite escribir etiquetas parecidas a HTML dentro de JavaScript.</li>
+  <li><strong>CSS</strong> en cualquiera de sus formas: hojas globales, CSS Modules, Sass o Tailwind CSS. En el ejemplo se usa CSS normal para que se parezca a lo visto en la asignatura.</li>
+  <li><strong>Markdown</strong> (opcional) para el contenido, como en la Actividad 1.</li>
+</ul>
+
+<h2 id="prerrequisitos">¿Qué conocimientos previos hacen falta?</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Conocimiento</th><th>Nivel recomendado</th></tr></thead>
+  <tbody>
+    <tr><td>HTML y CSS</td><td>Saber maquetar una página con etiquetas semánticas y una hoja de estilos.</td></tr>
+    <tr><td>JavaScript</td><td>Funciones, objetos, <code>import</code>/<code>export</code>, funciones flecha y <code>async</code>/<code>await</code>.</td></tr>
+    <tr><td>React</td><td>Recomendable conocer qué es un componente y las <em>props</em>. Lo imprescindible se explica en la sección 5.2.</td></tr>
+    <tr><td>Terminal</td><td>Moverse entre carpetas con <code>cd</code> y ejecutar órdenes.</td></tr>
+    <tr><td>Git y GitHub</td><td>Solo para la publicación final (sección 7).</td></tr>
+  </tbody>
+</table></div>
+
+<div class="nota">
+  <span class="nota__titulo">Next.js frente a Jekyll</span>
+  <p>Jekyll, usado en la Actividad 1, es un generador de sitios estáticos: une plantillas y texto y produce HTML. Next.js también puede hacerlo, pero además ejecuta código en el servidor y en el navegador. A cambio, exige saber JavaScript y React.</p>
+</div>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

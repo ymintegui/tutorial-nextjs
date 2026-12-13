@@ -1,0 +1,44 @@
+1:"$Sreact.fragment"
+2:"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js"
+3:I[22016,["$2"],""]
+4:I[5500,["$2"],"Image"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[52620,["$2"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+18:I[27201,["$2"],"IconMark"]
+:HL["/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","style"]
+9:X
+c:X
+c:C
+10:T681,<p>Urgull es el monte que cierra la bahía de La Concha por el este y que protege la Parte Vieja. Con 123 metros de altura, se sube en poco tiempo y ofrece algunas de las mejores vistas de la ciudad sin necesidad de coche ni transporte.</p>
+<h2>Por dónde subir</h2>
+<p>Hay cuatro accesos principales: desde el Paseo Nuevo, desde la plaza Zuloaga, desde el paseo de los Curas y por detrás de la basílica de Santa María del Coro. Una opción cómoda es empezar en la plaza Zuloaga, junto al Museo San Telmo, e ir ganando altura por los caminos asfaltados que atraviesan el bosque.</p>
+<h2>Qué se encuentra arriba</h2>
+<ul>
+<li><strong>El castillo de la Mota</strong>, fortaleza levantada en el siglo XII para defender la villa. En su interior está la Casa de la Historia de Urgull, un pequeño museo sobre el pasado de la ciudad.</li>
+<li><strong>El Sagrado Corazón</strong>, una estatua de más de 12 metros colocada en 1950. Con la base y la capilla, el monumento supera los 24 metros.</li>
+<li><strong>Baterías y cañones</strong> repartidos por las laderas, como la batería de las Damas, que recuerdan el pasado militar del monte.</li>
+</ul>
+<h2>Consejo práctico</h2>
+<p>El monte cierra por la noche. Entre el 1 de octubre y el 30 de abril abre de 8:00 a 19:30, y entre el 1 de mayo y el 30 de septiembre, de 8:00 a 21:00. Conviene consultar el horario antes de ir, sobre todo en invierno.</p>
+<p><strong>Fuentes:</strong> <a href="https://sansebastianturismoa.eus/es/hacer/montes/monte-urgull/">San Sebastián Turismo</a> y <a href="https://www.donostia.eus/ataria/es/web/sare-berdea/parques/parque-urgull">Ayuntamiento de Donostia, Red Verde</a>.</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"ruta","children":[["$","header",null,{"className":"contenedor ruta__cabecera","children":[["$","$L3",null,{"href":"/rutas/","className":"volver","children":"← Todas las rutas"}],["$","p",null,{"className":"antetitulo","children":["Donostia / San Sebastián"," · ","8 de noviembre de 2026"]}],["$","h1",null,{"children":"Monte Urgull, el balcón de la Parte Vieja"}],["$","p",null,{"className":"entradilla","children":"Un paseo corto entre baterías, murallas y miradores hasta el castillo de la Mota, en pleno centro de Donostia."}]]}],["$","figure",null,{"className":"contenedor ruta__foto","children":[["$","div",null,{"className":"ruta__marco","children":["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/urgull.jpg","alt":"Amanecer sobre el mar entre el monte Urgull y la isla de Santa Clara","fill":true,"priority":true,"sizes":"(max-width: 1100px) 100vw, 1100px"}]}],["$","figcaption",null,{"children":["Foto: ",["$","a",null,{"href":"https://commons.wikimedia.org/wiki/File:Sunrise_between_Mount_Urgull_and_Santa_Clara_Island_-_San_Sebastian_01.jpg","children":"Javier Pérez Montes"}]," (","CC BY-SA 4.0","), Wikimedia Commons"]}]]}],["$","div",null,{"className":"contenedor ruta__cuerpo","children":[["$","aside",null,{"className":"ficha","aria-label":"Ficha de la ruta","children":[["$","dl",null,{"children":[["$","dt",null,{"children":"Distancia"}],["$","dd",null,{"children":"4 km"}],["$","dt",null,{"children":"Tiempo"}],["$","dd",null,{"children":"1 h 30 min - 2 h"}],["$","dt",null,{"children":"Dificultad"}],["$","dd",null,{"children":"Baja"}],["$","dt",null,{"children":"Inicio"}],["$","dd",null,{"children":"Plaza Zuloaga (Museo San Telmo)"}]]}],["$","ul",null,{"className":"etiquetas","children":[["$","li","donostia",{"children":["$","$L3",null,{"href":"/etiquetas/donostia/","children":["#","donostia"]}]}],["$","li","historia",{"children":["$","$L3",null,{"href":"/etiquetas/historia/","children":["#","historia"]}]}],["$","li","miradores",{"children":["$","$L3",null,{"href":"/etiquetas/miradores/","children":["#","miradores"]}]}]]}]]}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$10"}}]]}]]}],null,"$L11"]}],"p":"$@12","v":null,"s":"$9"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"monte-urgull","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@e","v":"$c","s":"$9"},"c":"$Qf"}]]
+a:[["children",{"s":"rutas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","precedence":"next"}],["$","script","script-0",{"src":"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js","async":true}]],["$","html",null,{"lang":"es","className":"YakJWW_variable YcAd6G_variable","children":["$","body",null,{"children":[["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"contenedor cabecera__fila","children":[["$","$L3",null,{"href":"/","className":"marca","children":[["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/icono.svg","alt":"","width":36,"height":36}],["$","span",null,{"children":"Gipuzkoa a pie"}]]}],["$","nav",null,{"aria-label":"Principal","children":["$","ul",null,{"className":"menu","children":[["$","li","/",{"children":["$","$L3",null,{"href":"/","children":"Inicio"}]}],["$","li","/rutas/",{"children":["$","$L3",null,{"href":"/rutas/","children":"Rutas"}]}],["$","li","/etiquetas/",{"children":["$","$L3",null,{"href":"/etiquetas/","children":"Etiquetas"}]}],["$","li","/sobre/",{"children":["$","$L3",null,{"href":"/sobre/","children":"Sobre la app"}]}]]}]}]]}]}],["$","main",null,{"id":"contenido","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"contenedor bloque texto","children":[["$","h1",null,{"children":"Ruta no encontrada"}],["$","p",null,{"children":"La página que buscas no existe o ha cambiado de dirección."}],["$","p",null,{"children":["$","$L3",null,{"href":"/rutas/","className":"boton","children":"Ver todas las rutas"}]}]]}],[]]}]}],["$","footer",null,{"className":"pie","children":["$","div",null,{"className":"contenedor","children":[["$","p",null,{"children":"Aplicación de ejemplo del tutorial de Next.js · Desarrollo de Aplicaciones en Red (UNIR). Textos procedentes del blog «Gipuzkoa a pie» (Actividad 1)."}],["$","p",null,{"children":"Fotografías de Wikimedia Commons con licencia libre; la autoría figura en cada ruta."}]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Monte Urgull, el balcón de la Parte Vieja · Gipuzkoa a pie"}],["$","meta","1",{"name":"description","content":"Un paseo corto entre baterías, murallas y miradores hasta el castillo de la Mota, en pleno centro de Donostia."}],["$","link","2",{"rel":"icon","href":"/tutorial-nextjs/demo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"5vZwdJvTcorp18o-axOvD"}
+1b:I[97367,["$2"],"OutletBoundary"]
+11:["$","$L1b",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+9:300
+1c:null
+1a:true
+9:C
+e:"$undefined"
+b:"$undefined"
+8:"$undefined"
+19:"$undefined"
+12:"$undefined"

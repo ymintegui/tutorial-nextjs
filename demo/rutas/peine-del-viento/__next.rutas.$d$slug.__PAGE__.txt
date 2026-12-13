@@ -1,0 +1,41 @@
+1:"$Sreact.fragment"
+2:"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js"
+3:I[22016,["$2"],""]
+4:I[5500,["$2"],"Image"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[52620,["$2"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+18:I[27201,["$2"],"IconMark"]
+:HL["/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","style"]
+9:X
+c:X
+c:C
+10:T5d4,<p>Esta es la ruta más tranquila del blog: un recorrido llano por el paseo de La Concha y la playa de Ondarreta que termina a los pies del monte Igeldo, justo donde la ciudad se acaba y empieza el mar abierto.</p>
+<h2>La obra</h2>
+<p>El Peine del Viento es un conjunto de tres esculturas de acero corten de más de nueve toneladas cada una, ancladas a las rocas. Eduardo Chillida empezó a trabajar en la serie en 1952, pero el conjunto definitivo no se instaló hasta 1977. En realidad, la serie tiene 23 piezas y la de Donostia es la número XV.</p>
+<p>La plaza de granito rosa que rodea las esculturas la diseñó el arquitecto Luis Peña Ganchegui. Está pensada como un pequeño anfiteatro escalonado desde el que mirar el mar.</p>
+<h2>Por qué ir con mala mar</h2>
+<p>En el suelo de la plaza hay unos orificios conectados con el mar. Cuando las olas golpean con fuerza, el aire y el agua salen por ellos con un sonido muy característico. Los días de temporal el espectáculo es mayor, aunque conviene mantenerse lejos del borde.</p>
+<h2>Cómo volver</h2>
+<p>Desde el final del paseo se puede regresar andando por el mismo camino o subir al monte Igeldo en el funicular, que sale desde el barrio de Ondarreta.</p>
+<p><strong>Fuentes:</strong> <a href="https://sansebastianturismoa.eus/es/hacer/esculturas-al-aire-libre/peine-del-viento/">San Sebastián Turismo</a> y <a href="https://www.euskadi.eus/gobierno-vasco/-/es/patrimonio-cultural/peine-del-viento/">Turismo Euskadi</a>.</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"ruta","children":[["$","header",null,{"className":"contenedor ruta__cabecera","children":[["$","$L3",null,{"href":"/rutas/","className":"volver","children":"← Todas las rutas"}],["$","p",null,{"className":"antetitulo","children":["Donostia / San Sebastián"," · ","12 de noviembre de 2026"]}],["$","h1",null,{"children":"Ondarreta y el Peine del Viento"}],["$","p",null,{"className":"entradilla","children":"Un paseo llano por La Concha hasta las esculturas de Chillida, donde el oleaje sale por los respiraderos de la plaza."}]]}],["$","figure",null,{"className":"contenedor ruta__foto","children":[["$","div",null,{"className":"ruta__marco","children":["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/peine.jpg","alt":"Una de las esculturas de acero del Peine del Viento sobre las rocas, con el mar al fondo","fill":true,"priority":true,"sizes":"(max-width: 1100px) 100vw, 1100px"}]}],["$","figcaption",null,{"children":["Foto: ",["$","a",null,{"href":"https://commons.wikimedia.org/wiki/File:Peine_del_viento_de_Eduardo_Chillida.jpg","children":"Phillip Maiwald (Nikopol)"}]," (","CC BY-SA 3.0","), Wikimedia Commons"]}]]}],["$","div",null,{"className":"contenedor ruta__cuerpo","children":[["$","aside",null,{"className":"ficha","aria-label":"Ficha de la ruta","children":[["$","dl",null,{"children":[["$","dt",null,{"children":"Distancia"}],["$","dd",null,{"children":"3 km (ida)"}],["$","dt",null,{"children":"Tiempo"}],["$","dd",null,{"children":"45 min - 1 h"}],["$","dt",null,{"children":"Dificultad"}],["$","dd",null,{"children":"Baja"}],["$","dt",null,{"children":"Inicio"}],["$","dd",null,{"children":"Ayuntamiento (Alderdi Eder)"}]]}],["$","ul",null,{"className":"etiquetas","children":[["$","li","donostia",{"children":["$","$L3",null,{"href":"/etiquetas/donostia/","children":["#","donostia"]}]}],["$","li","arte",{"children":["$","$L3",null,{"href":"/etiquetas/arte/","children":["#","arte"]}]}],["$","li","paseo-llano",{"children":["$","$L3",null,{"href":"/etiquetas/paseo-llano/","children":["#","paseo-llano"]}]}]]}]]}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$10"}}]]}]]}],null,"$L11"]}],"p":"$@12","v":null,"s":"$9"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"peine-del-viento","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@e","v":"$c","s":"$9"},"c":"$Qf"}]]
+a:[["children",{"s":"rutas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","precedence":"next"}],["$","script","script-0",{"src":"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js","async":true}]],["$","html",null,{"lang":"es","className":"YakJWW_variable YcAd6G_variable","children":["$","body",null,{"children":[["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"contenedor cabecera__fila","children":[["$","$L3",null,{"href":"/","className":"marca","children":[["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/icono.svg","alt":"","width":36,"height":36}],["$","span",null,{"children":"Gipuzkoa a pie"}]]}],["$","nav",null,{"aria-label":"Principal","children":["$","ul",null,{"className":"menu","children":[["$","li","/",{"children":["$","$L3",null,{"href":"/","children":"Inicio"}]}],["$","li","/rutas/",{"children":["$","$L3",null,{"href":"/rutas/","children":"Rutas"}]}],["$","li","/etiquetas/",{"children":["$","$L3",null,{"href":"/etiquetas/","children":"Etiquetas"}]}],["$","li","/sobre/",{"children":["$","$L3",null,{"href":"/sobre/","children":"Sobre la app"}]}]]}]}]]}]}],["$","main",null,{"id":"contenido","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"contenedor bloque texto","children":[["$","h1",null,{"children":"Ruta no encontrada"}],["$","p",null,{"children":"La página que buscas no existe o ha cambiado de dirección."}],["$","p",null,{"children":["$","$L3",null,{"href":"/rutas/","className":"boton","children":"Ver todas las rutas"}]}]]}],[]]}]}],["$","footer",null,{"className":"pie","children":["$","div",null,{"className":"contenedor","children":[["$","p",null,{"children":"Aplicación de ejemplo del tutorial de Next.js · Desarrollo de Aplicaciones en Red (UNIR). Textos procedentes del blog «Gipuzkoa a pie» (Actividad 1)."}],["$","p",null,{"children":"Fotografías de Wikimedia Commons con licencia libre; la autoría figura en cada ruta."}]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ondarreta y el Peine del Viento · Gipuzkoa a pie"}],["$","meta","1",{"name":"description","content":"Un paseo llano por La Concha hasta las esculturas de Chillida, donde el oleaje sale por los respiraderos de la plaza."}],["$","link","2",{"rel":"icon","href":"/tutorial-nextjs/demo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"5vZwdJvTcorp18o-axOvD"}
+1b:I[97367,["$2"],"OutletBoundary"]
+11:["$","$L1b",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+9:300
+1c:null
+1a:true
+9:C
+e:"$undefined"
+b:"$undefined"
+8:"$undefined"
+19:"$undefined"
+12:"$undefined"

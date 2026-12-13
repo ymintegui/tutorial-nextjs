@@ -1,0 +1,46 @@
+1:"$Sreact.fragment"
+2:"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js"
+3:I[22016,["$2"],""]
+4:I[5500,["$2"],"Image"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[52620,["$2"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+18:I[27201,["$2"],"IconMark"]
+:HL["/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","style"]
+9:X
+c:X
+c:C
+10:T78c,<p>Ulia es el monte menos conocido de los tres que rodean Donostia, y precisamente por eso es una sorpresa. Este recorrido une la bahía de La Concha con la de Pasaia por un sendero que forma parte del GR-121 y del Camino del Norte a Santiago, así que es habitual cruzarse con peregrinos.</p>
+<h2>El recorrido por tramos</h2>
+<ol>
+<li><strong>Subida desde Gros.</strong> Se sale del final de la playa de la Zurriola, junto a la iglesia del Corazón de María. La primera cuesta es la parte más dura de la ruta.</li>
+<li><strong>Antiguo tranvía de Ulia.</strong> El camino enlaza con el trazado del tranvía construido en 1902 para llegar al primer parque de atracciones de la ciudad.</li>
+<li><strong>Acantilados.</strong> En la zona de Kutralla gaina se abren las primeras vistas sobre la costa.</li>
+<li><strong>Faro de la Plata.</strong> Situado a 163 metros sobre el mar, vigila la entrada a la bahía de Pasaia.</li>
+<li><strong>Pasai San Pedro.</strong> Ya a nivel del mar se pasa junto a Albaola, donde se construye una réplica de la nao ballenera San Juan del siglo XVI.</li>
+</ol>
+<h2>El final: Pasai Donibane</h2>
+<p>Desde San Pedro, una motora cruza la bahía en pocos minutos hasta Pasai Donibane. Su única calle, estrecha y con casas que forman pasadizos, termina en la plaza de Santiago. En el pueblo está también la casa donde se alojó Victor Hugo, que hoy acoge la oficina de turismo.</p>
+<h2>Datos útiles</h2>
+<p>El desnivel acumulado ronda los 430 metros. La vuelta a Donostia puede hacerse en autobús desde Pasai San Pedro.</p>
+<p><strong>Fuentes:</strong> <a href="https://sansebastianturismoa.eus/wp-content/uploads/2025/08/ULIA-2023_EUS-CAS_low.pdf">San Sebastián Turismo, folleto de la ruta Ulia</a> y <a href="https://turismo.euskadi.eus/webtur00-content/es/contenidos/d_destinos_turisticos/0000208823_d6_rec_turismo/es_208823/208823-ficha2.html">Turismo Euskadi, Paseo entre dos bahías</a>.</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"ruta","children":[["$","header",null,{"className":"contenedor ruta__cabecera","children":[["$","$L3",null,{"href":"/rutas/","className":"volver","children":"← Todas las rutas"}],["$","p",null,{"className":"antetitulo","children":["Donostia y Pasaia"," · ","16 de noviembre de 2026"]}],["$","h1",null,{"children":"De Donostia a Pasaia por el monte Ulia"}],["$","p",null,{"className":"entradilla","children":"Una ruta entre dos bahías por los acantilados de Ulia, el faro de la Plata y la motora hasta Pasai Donibane."}]]}],["$","figure",null,{"className":"contenedor ruta__foto","children":[["$","div",null,{"className":"ruta__marco","children":["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/pasaia.jpg","alt":"Vista aérea de Pasai Donibane con sus casas junto a la bahía y barcos amarrados","fill":true,"priority":true,"sizes":"(max-width: 1100px) 100vw, 1100px"}]}],["$","figcaption",null,{"children":["Foto: ",["$","a",null,{"href":"https://commons.wikimedia.org/wiki/File:Pasai_Donibane,_Euskal_Herria.jpg","children":"FreeCat"}]," (","CC BY 3.0","), Wikimedia Commons"]}]]}],["$","div",null,{"className":"contenedor ruta__cuerpo","children":[["$","aside",null,{"className":"ficha","aria-label":"Ficha de la ruta","children":[["$","dl",null,{"children":[["$","dt",null,{"children":"Distancia"}],["$","dd",null,{"children":"9,6 km"}],["$","dt",null,{"children":"Tiempo"}],["$","dd",null,{"children":"3 - 5 h"}],["$","dt",null,{"children":"Dificultad"}],["$","dd",null,{"children":"Media"}],["$","dt",null,{"children":"Inicio"}],["$","dd",null,{"children":"Playa de la Zurriola (Gros)"}]]}],["$","ul",null,{"className":"etiquetas","children":[["$","li","donostia",{"children":["$","$L3",null,{"href":"/etiquetas/donostia/","children":["#","donostia"]}]}],["$","li","pasaia",{"children":["$","$L3",null,{"href":"/etiquetas/pasaia/","children":["#","pasaia"]}]}],["$","li","acantilados",{"children":["$","$L3",null,{"href":"/etiquetas/acantilados/","children":["#","acantilados"]}]}]]}]]}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$10"}}]]}]]}],null,"$L11"]}],"p":"$@12","v":null,"s":"$9"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"ulia-pasaia","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@e","v":"$c","s":"$9"},"c":"$Qf"}]]
+a:[["children",{"s":"rutas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","precedence":"next"}],["$","script","script-0",{"src":"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js","async":true}]],["$","html",null,{"lang":"es","className":"YakJWW_variable YcAd6G_variable","children":["$","body",null,{"children":[["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"contenedor cabecera__fila","children":[["$","$L3",null,{"href":"/","className":"marca","children":[["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/icono.svg","alt":"","width":36,"height":36}],["$","span",null,{"children":"Gipuzkoa a pie"}]]}],["$","nav",null,{"aria-label":"Principal","children":["$","ul",null,{"className":"menu","children":[["$","li","/",{"children":["$","$L3",null,{"href":"/","children":"Inicio"}]}],["$","li","/rutas/",{"children":["$","$L3",null,{"href":"/rutas/","children":"Rutas"}]}],["$","li","/etiquetas/",{"children":["$","$L3",null,{"href":"/etiquetas/","children":"Etiquetas"}]}],["$","li","/sobre/",{"children":["$","$L3",null,{"href":"/sobre/","children":"Sobre la app"}]}]]}]}]]}]}],["$","main",null,{"id":"contenido","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"contenedor bloque texto","children":[["$","h1",null,{"children":"Ruta no encontrada"}],["$","p",null,{"children":"La página que buscas no existe o ha cambiado de dirección."}],["$","p",null,{"children":["$","$L3",null,{"href":"/rutas/","className":"boton","children":"Ver todas las rutas"}]}]]}],[]]}]}],["$","footer",null,{"className":"pie","children":["$","div",null,{"className":"contenedor","children":[["$","p",null,{"children":"Aplicación de ejemplo del tutorial de Next.js · Desarrollo de Aplicaciones en Red (UNIR). Textos procedentes del blog «Gipuzkoa a pie» (Actividad 1)."}],["$","p",null,{"children":"Fotografías de Wikimedia Commons con licencia libre; la autoría figura en cada ruta."}]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"De Donostia a Pasaia por el monte Ulia · Gipuzkoa a pie"}],["$","meta","1",{"name":"description","content":"Una ruta entre dos bahías por los acantilados de Ulia, el faro de la Plata y la motora hasta Pasai Donibane."}],["$","link","2",{"rel":"icon","href":"/tutorial-nextjs/demo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"5vZwdJvTcorp18o-axOvD"}
+1b:I[97367,["$2"],"OutletBoundary"]
+11:["$","$L1b",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+9:300
+1c:null
+1a:true
+9:C
+e:"$undefined"
+b:"$undefined"
+8:"$undefined"
+19:"$undefined"
+12:"$undefined"

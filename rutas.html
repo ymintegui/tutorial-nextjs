@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.1 Páginas, rutas y layouts · Next.js paso a paso</title>
+  <meta name="description" content="El enrutado por carpetas del App Router: page, layout, rutas dinámicas y páginas especiales.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Funcionamiento</p>
+<h1>5.1 Funcionamiento: páginas, rutas y layouts</h1>
+<p class="entradilla">Next.js actúa sobre las páginas a partir de la estructura de carpetas. No hay un fichero de rutas: cada carpeta dentro de <code>app/</code> es un tramo de la dirección web y unos pocos nombres de fichero especiales dicen qué hacer en ella.</p>
+
+<h2 id="carpetas">Las carpetas son las direcciones</h2>
+<p>Así está organizada la carpeta <code>app/</code> de la aplicación de ejemplo y la dirección que corresponde a cada página:</p>
+<div class="arbol">app/
+├── layout.tsx                    <span class="com">← envuelve TODAS las páginas</span>
+├── page.tsx                      <span class="com">→ /</span>
+├── not-found.tsx                 <span class="com">→ página 404</span>
+├── globals.css
+├── rutas/
+│   ├── page.tsx                  <span class="com">→ /rutas/</span>
+│   └── [slug]/
+│       └── page.tsx              <span class="com">→ /rutas/uzturre/, /rutas/tolosa-mercado/…</span>
+├── etiquetas/
+│   ├── page.tsx                  <span class="com">→ /etiquetas/</span>
+│   └── [etiqueta]/
+│       └── page.tsx              <span class="com">→ /etiquetas/tolosa/, /etiquetas/arte/…</span>
+├── sobre/
+│   └── page.tsx                  <span class="com">→ /sobre/</span>
+└── api/
+    └── rutas.json/
+        └── route.ts              <span class="com">→ /api/rutas.json (devuelve JSON)</span></div>
+<p>La regla es que <strong>una carpeta solo es visitable si contiene un <code>page.tsx</code></strong> (o un <code>route.ts</code> para respuestas que no son HTML). Esto permite guardar otros ficheros dentro de <code>app/</code> sin que se conviertan en páginas por accidente.</p>
+
+<h2 id="ficheros-especiales">Ficheros especiales</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Fichero</th><th>Función</th></tr></thead>
+  <tbody>
+    <tr><td><code>page.tsx</code></td><td>Contenido de la página en esa dirección.</td></tr>
+    <tr><td><code>layout.tsx</code></td><td>Estructura que comparten la página de esa carpeta y todas las de sus subcarpetas. No se vuelve a dibujar al navegar entre ellas.</td></tr>
+    <tr><td><code>not-found.tsx</code></td><td>Lo que se muestra cuando la dirección no existe o se llama a <code>notFound()</code>.</td></tr>
+    <tr><td><code>loading.tsx</code></td><td>Contenido provisional mientras se cargan los datos.</td></tr>
+    <tr><td><code>error.tsx</code></td><td>Pantalla de error para esa parte de la web.</td></tr>
+    <tr><td><code>route.ts</code></td><td>Responde a peticiones HTTP (GET, POST…) en lugar de devolver una página.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="layout">El layout raíz</h2>
+<p>El layout de la aplicación de ejemplo coloca la cabecera, el pie y el botón de volver arriba alrededor de cada página. También carga las fuentes con <code>next/font</code>, que las descarga al compilar y las sirve desde la propia web, y define el título por defecto:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/layout.tsx</span></div><pre><code>import type { Metadata } from "next";
+import { Fraunces, Work_Sans } from "next/font/google";
+import Cabecera from "@/components/Cabecera";
+import Pie from "@/components/Pie";
+import BotonArriba from "@/components/BotonArriba";
+import "./globals.css";
+
+// next/font descarga las fuentes en el build y las sirve desde la propia web
+const display = Fraunces({ variable: "--fuente-display", subsets: ["latin"] });
+const texto = Work_Sans({ variable: "--fuente-texto", subsets: ["latin"] });
+
+const nombre = process.env.NEXT_PUBLIC_NOMBRE_SITIO ?? "Gipuzkoa a pie";
+
+export const metadata: Metadata = {
+  title: { default: nombre, template: `%s · ${nombre}` },
+  description: "Rutas cortas por Gipuzkoa y Tolosa. Aplicación de ejemplo hecha con Next.js.",
+};
+
+// El layout raíz envuelve todas las páginas: cabecera, contenido y pie
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="es" className={`${display.variable} ${texto.variable}`}&gt;
+      &lt;body&gt;
+        &lt;Cabecera nombre={nombre} /&gt;
+        &lt;main id="contenido"&gt;{children}&lt;/main&gt;
+        &lt;Pie /&gt;
+        &lt;BotonArriba /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre></div>
+<p>La plantilla <code>%s · Gipuzkoa a pie</code> hace que cada página solo tenga que declarar su parte del título. Es la misma idea que los <em>includes</em> de cabecera y pie de Jekyll, pero escrita como componentes.</p>
+
+<h2 id="dinamicas">Rutas dinámicas</h2>
+<p>Las seis rutas de senderismo comparten diseño, así que no tiene sentido escribir seis páginas. Una carpeta con el nombre entre corchetes, <code>[slug]</code>, captura cualquier valor de esa parte de la dirección y se lo pasa a la página en <code>params</code>:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/rutas/[slug]/page.tsx (primera parte)</span></div><pre><code>import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { obtenerRutas, obtenerRuta, conBase, fechaLarga } from "@/lib/rutas";
+
+type Props = { params: Promise&lt;{ slug: string }&gt; };
+
+// Indica a Next.js qué páginas debe generar en el build (una por fichero .md)
+export function generateStaticParams() {
+  return obtenerRutas().map((r) =&gt; ({ slug: r.slug }));
+}
+export const dynamicParams = false; // cualquier otro slug devuelve 404
+
+// Título y descripción propios para cada ruta (SEO)
+export async function generateMetadata({ params }: Props): Promise&lt;Metadata&gt; {
+  const { slug } = await params;
+  const ruta = obtenerRuta(slug);
+  return ruta ? { title: ruta.titulo, description: ruta.resumen } : {};
+}
+
+export default async function PaginaRuta({ params }: Props) {
+  const { slug } = await params;
+  const ruta = obtenerRuta(slug);
+  if (!ruta) notFound();</code></pre></div>
+<ul>
+  <li><strong><code>generateStaticParams</code></strong> devuelve la lista de valores posibles. Al compilar, Next.js genera una página HTML por cada uno.</li>
+  <li><strong><code>dynamicParams = false</code></strong> hace que cualquier otro valor devuelva la página 404.</li>
+  <li><strong><code>generateMetadata</code></strong> da a cada ruta su propio título y descripción, importantes para los buscadores.</li>
+  <li>En Next.js 16, <code>params</code> es una promesa, por eso se escribe <code>await params</code>.</li>
+</ul>
+
+<h2 id="navegar">Navegar entre páginas</h2>
+<p>Los enlaces internos se escriben con el componente <code>Link</code> de <code>next/link</code> en lugar de <code>&lt;a&gt;</code>. El resultado en el HTML es un enlace normal, pero al pulsarlo Next.js cambia solo la parte de la página que es distinta, sin recargar la cabecera ni el pie. Además, precarga las páginas enlazadas que aparecen en pantalla.</p>
+<div class="codigo"><div class="codigo__cabecera"><span>components/Cabecera.tsx</span></div><pre><code>import Link from "next/link";
+import Image from "next/image";
+import { conBase } from "@/lib/base";
+
+const enlaces = [
+  { href: "/", texto: "Inicio" },
+  { href: "/rutas/", texto: "Rutas" },
+  { href: "/etiquetas/", texto: "Etiquetas" },
+  { href: "/sobre/", texto: "Sobre la app" },
+];
+
+export default function Cabecera({ nombre }: { nombre: string }) {
+  return (
+    &lt;header className="cabecera"&gt;
+      &lt;div className="contenedor cabecera__fila"&gt;
+        &lt;Link href="/" className="marca"&gt;
+          &lt;Image src={conBase("/img/icono.svg")} alt="" width={36} height={36} /&gt;
+          &lt;span&gt;{nombre}&lt;/span&gt;
+        &lt;/Link&gt;
+        &lt;nav aria-label="Principal"&gt;
+          &lt;ul className="menu"&gt;
+            {enlaces.map((e) =&gt; (
+              &lt;li key={e.href}&gt;
+                &lt;Link href={e.href}&gt;{e.texto}&lt;/Link&gt;
+              &lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  );
+}</code></pre></div>
+
+<h2 id="404">La página 404</h2>
+<p>Si se escribe una dirección que no existe, por ejemplo <code>/rutas/no-existe/</code>, se muestra <code>app/not-found.tsx</code> dentro del layout, con la misma cabecera y pie que el resto:</p>
+<figure>
+  <img src="img/app-404.webp" alt="Página de ruta no encontrada con la cabecera de Gipuzkoa a pie y un botón para ver todas las rutas" width="1280" height="800" loading="lazy">
+  <figcaption>Figura 5.1. Página 404 personalizada de la aplicación de ejemplo.</figcaption>
+</figure>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3. Primeros pasos: Hola Mundo · Next.js paso a paso</title>
+  <meta name="description" content="Una aplicación Next.js mínima creada a mano, con la explicación de cada fichero.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Empezar</p>
+<h1>3. Primeros pasos: Hola Mundo</h1>
+<p class="entradilla">Para entender qué hace cada pieza, el primer proyecto se monta a mano, con solo tres paquetes y dos ficheros. En la sección 4 se verá la forma rápida.</p>
+
+<h2 id="instalar">Instalar los paquetes</h2>
+<p>Se crea una carpeta vacía, se inicializa un <code>package.json</code> y se instalan Next.js, React y React DOM:</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">mkdir hola-mundo</span>
+<span class="prompt">$ </span><span class="orden">cd hola-mundo</span>
+<span class="prompt">$ </span><span class="orden">npm init -y</span>
+Wrote to ~/act2-nextjs/hola-mundo/package.json:
+(...)
+<span class="prompt">$ </span><span class="orden">npm install next@16.5.1 react react-dom</span>
+added 26 packages, and audited 27 packages in 7s
+6 packages are looking for funding
+  run `npm fund` for details
+found 0 vulnerabilities</code></pre></div>
+<p>Después se añaden a <code>package.json</code> los tres scripts que usa Next.js. Así queda el fichero:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>package.json</span></div><pre><code>{
+  "name": "hola-mundo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}</code></pre></div>
+
+<h2 id="pagina">Escribir la página</h2>
+<p>En Next.js las páginas viven en la carpeta <code>app</code>. Un fichero llamado <code>page.js</code> en la raíz de esa carpeta corresponde a la dirección <code>/</code>. Su contenido es una función de React que devuelve lo que se quiere mostrar:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/page.js</span></div><pre><code>export default function Pagina() {
+  return &lt;h1&gt;Hola Mundo desde Next.js&lt;/h1&gt;;
+}</code></pre></div>
+<p>Con ese único fichero ya se puede arrancar el servidor de desarrollo:</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm run dev</span>
+&gt; hola-mundo@1.0.0 dev
+&gt; next dev
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://169.254.0.21:3000
+✓ Ready in 382ms
+✓ Running next.config took 19ms
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable.</code></pre></div>
+<p>Sin embargo, al abrir <code>http://localhost:3000</code> el navegador no muestra el saludo, sino este aviso:</p>
+<figure>
+  <img src="img/hola-error-sin-layout.webp" alt="Ventana de error de Next.js con el mensaje: page.js doesn't have a root layout" width="1100" height="340" loading="lazy">
+  <figcaption>Figura 3.1. Next.js 16 se niega a mostrar una página si falta el layout raíz.</figcaption>
+</figure>
+
+<h2 id="layout">Añadir el layout raíz</h2>
+<p>El mensaje lo explica: toda aplicación con App Router necesita un <strong>layout raíz</strong>, el fichero <code>app/layout.js</code>, que contiene las etiquetas <code>&lt;html&gt;</code> y <code>&lt;body&gt;</code> comunes a todas las páginas (Vercel, s. f.-a). En versiones antiguas Next.js lo creaba solo; en la 16 hay que escribirlo:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/layout.js</span></div><pre><code>export const metadata = { title: "Hola Mundo" };
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="es"&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre></div>
+<ul>
+  <li><code>children</code> es el hueco donde Next.js coloca la página que toque en cada momento.</li>
+  <li><code>metadata</code> rellena la etiqueta <code>&lt;title&gt;</code> sin escribir el <code>&lt;head&gt;</code> a mano.</li>
+</ul>
+<p>Al guardar el fichero no hace falta reiniciar nada. El servidor detecta el cambio, vuelve a compilar y el navegador se actualiza solo:</p>
+<figure>
+  <img src="img/hola-mundo.webp" alt="Página en blanco con el título Hola Mundo desde Next.js" width="1100" height="220" loading="lazy">
+  <figcaption>Figura 3.2. Primer resultado en <code>http://localhost:3000</code>.</figcaption>
+</figure>
+
+<h2 id="dinamico">Un paso más: contenido calculado</h2>
+<p>Como la página es una función de JavaScript, puede calcular lo que muestra. Aquí se añade la fecha en español:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/page.js</span></div><pre><code>export default function Pagina() {
+  const hoy = new Date().toLocaleDateString("es-ES", { dateStyle: "full" });
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Hola Mundo desde Next.js&lt;/h1&gt;
+      &lt;p&gt;Página generada el {hoy}.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+<figure>
+  <img src="img/hola-mundo-editado.webp" alt="La página muestra ahora también la frase Página generada el domingo, 13 de diciembre de 2026" width="1100" height="220" loading="lazy">
+  <figcaption>Figura 3.3. El cambio aparece en el navegador en cuanto se guarda el fichero.</figcaption>
+</figure>
+
+<h2 id="estructura">Resultado</h2>
+<div class="arbol">hola-mundo/
+├── app/
+│   ├── layout.js      <span class="com">← estructura común (html, body)</span>
+│   └── page.js        <span class="com">← la página de la dirección /</span>
+├── node_modules/      <span class="com">← paquetes instalados (no se toca)</span>
+├── package.json       <span class="com">← dependencias y scripts</span>
+└── package-lock.json  <span class="com">← versiones exactas instaladas</span></div>
+
+<div class="nota nota--aviso">
+  <span class="nota__titulo">Sobre el fichero AGENTS.md</span>
+  <p>La primera vez que se ejecuta <code>next dev</code>, Next.js 16.5 crea un fichero <code>AGENTS.md</code> con instrucciones para asistentes de programación basados en IA. No afecta a la aplicación y puede desactivarse con <code>agentRules: false</code> en <code>next.config</code>, como se hace en el ejemplo.</p>
+</div>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

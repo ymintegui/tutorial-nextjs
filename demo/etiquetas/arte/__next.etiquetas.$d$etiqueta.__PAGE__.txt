@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js"
+3:I[22016,["$2"],""]
+4:I[5500,["$2"],"Image"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[52620,["$2"],"default"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+18:I[27201,["$2"],"IconMark"]
+:HL["/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","style"]
+9:X
+c:X
+c:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"contenedor bloque","children":[["$","$L3",null,{"href":"/etiquetas/","className":"volver","children":"← Todas las etiquetas"}],["$","h1",null,{"children":["#","arte"]}],["$","p",null,{"className":"entradilla","children":[1," ","ruta"," con esta etiqueta."]}],["$","div",null,{"className":"rejilla","children":[["$","article","peine-del-viento",{"className":"tarjeta","children":["$","$L3",null,{"href":"/rutas/peine-del-viento/","className":"tarjeta__enlace","children":[["$","div",null,{"className":"tarjeta__foto","children":[["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/peine.jpg","alt":"Una de las esculturas de acero del Peine del Viento sobre las rocas, con el mar al fondo","fill":true,"sizes":"(max-width: 700px) 100vw, 33vw"}],["$","span",null,{"className":"nivel nivel--baja","children":"Baja"}]]}],["$","div",null,{"className":"tarjeta__cuerpo","children":[["$","p",null,{"className":"tarjeta__zona","children":"Donostia / San Sebastián"}],["$","h3",null,{"children":"Ondarreta y el Peine del Viento"}],["$","p",null,{"children":"Un paseo llano por La Concha hasta las esculturas de Chillida, donde el oleaje sale por los respiraderos de la plaza."}],["$","p",null,{"className":"tarjeta__datos","children":["3 km (ida)"," · ","45 min - 1 h"]}]]}]]}]}]]}]]}],null,["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$9"}}]]
+d:[["children",{"s":{"n":"etiqueta","t":"d","k":"arte","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@e","v":"$c","s":"$9"},"c":"$Qf"}]]
+a:[["children",{"s":"etiquetas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/tutorial-nextjs/demo/_next/static/chunks/1lwppetpng6uu.css","precedence":"next"}],["$","script","script-0",{"src":"/tutorial-nextjs/demo/_next/static/chunks/3fq2ot1kotiyr.js","async":true}]],["$","html",null,{"lang":"es","className":"YakJWW_variable YcAd6G_variable","children":["$","body",null,{"children":[["$","header",null,{"className":"cabecera","children":["$","div",null,{"className":"contenedor cabecera__fila","children":[["$","$L3",null,{"href":"/","className":"marca","children":[["$","$L4",null,{"src":"/tutorial-nextjs/demo/img/icono.svg","alt":"","width":36,"height":36}],["$","span",null,{"children":"Gipuzkoa a pie"}]]}],["$","nav",null,{"aria-label":"Principal","children":["$","ul",null,{"className":"menu","children":[["$","li","/",{"children":["$","$L3",null,{"href":"/","children":"Inicio"}]}],["$","li","/rutas/",{"children":["$","$L3",null,{"href":"/rutas/","children":"Rutas"}]}],["$","li","/etiquetas/",{"children":["$","$L3",null,{"href":"/etiquetas/","children":"Etiquetas"}]}],["$","li","/sobre/",{"children":["$","$L3",null,{"href":"/sobre/","children":"Sobre la app"}]}]]}]}]]}]}],["$","main",null,{"id":"contenido","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"contenedor bloque texto","children":[["$","h1",null,{"children":"Ruta no encontrada"}],["$","p",null,{"children":"La página que buscas no existe o ha cambiado de dirección."}],["$","p",null,{"children":["$","$L3",null,{"href":"/rutas/","className":"boton","children":"Ver todas las rutas"}]}]]}],[]]}]}],["$","footer",null,{"className":"pie","children":["$","div",null,{"className":"contenedor","children":[["$","p",null,{"children":"Aplicación de ejemplo del tutorial de Next.js · Desarrollo de Aplicaciones en Red (UNIR). Textos procedentes del blog «Gipuzkoa a pie» (Actividad 1)."}],["$","p",null,{"children":"Fotografías de Wikimedia Commons con licencia libre; la autoría figura en cada ruta."}]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"#arte · Gipuzkoa a pie"}],["$","meta","1",{"name":"description","content":"Rutas cortas por Gipuzkoa y Tolosa. Aplicación de ejemplo hecha con Next.js."}],["$","link","2",{"rel":"icon","href":"/tutorial-nextjs/demo/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"5vZwdJvTcorp18o-axOvD"}
+12:null
+9:300
+1a:true
+9:C
+e:"$undefined"
+b:"$undefined"
+8:"$undefined"
+19:"$undefined"
+13:"$undefined"

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6. Aplicación de ejemplo · Next.js paso a paso</title>
+  <meta name="description" content="Construcción paso a paso de «Gipuzkoa a pie» con Next.js: datos en Markdown, rutas dinámicas, buscador y API JSON.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Aplicación de ejemplo</p>
+<h1>6. Aplicación de ejemplo: Gipuzkoa a pie</h1>
+<p class="entradilla">Esta sección reúne todo lo anterior en una aplicación completa: el blog de rutas de la Actividad 1 rehecho con Next.js. Tiene portada, listado con buscador, una ficha por ruta, etiquetas, una página informativa, una API JSON y una página 404.</p>
+
+<figure>
+  <img src="img/app-inicio.webp" alt="Portada de Gipuzkoa a pie con la foto del mercado del Tinglado de Tolosa y el botón Ver todas las rutas" width="1280" height="800" loading="lazy">
+  <figcaption>Figura 6.1. Portada de la aplicación en <code>http://localhost:3000</code>. Foto: Basotxerri, CC BY-SA 4.0, Wikimedia Commons.</figcaption>
+</figure>
+
+<h2 id="objetivo">Qué se va a construir</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Dirección</th><th>Contenido</th><th>Técnica de Next.js</th></tr></thead>
+  <tbody>
+    <tr><td><code>/</code></td><td>Portada y últimas tres rutas</td><td>Server Component que lee ficheros</td></tr>
+    <tr><td><code>/rutas/</code></td><td>Todas las rutas con buscador</td><td>Server + Client Component</td></tr>
+    <tr><td><code>/rutas/[slug]/</code></td><td>Ficha de cada ruta</td><td>Ruta dinámica, <code>generateStaticParams</code>, metadatos</td></tr>
+    <tr><td><code>/etiquetas/</code> y <code>/etiquetas/[etiqueta]/</code></td><td>Rutas agrupadas por tema</td><td>Segunda ruta dinámica</td></tr>
+    <tr><td><code>/sobre/</code></td><td>Explicación de la app</td><td>Variables de entorno</td></tr>
+    <tr><td><code>/api/rutas.json</code></td><td>Datos en JSON</td><td>Route Handler</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="paso-1">Paso 1. Crear el proyecto y limpiarlo</h2>
+<p>Se crea con <code>create-next-app</code> tal como se explicó en la <a href="aplicacion-base.html#crear">sección 4</a>. Después se borran los ficheros de la página de bienvenida que no se van a usar (<code>app/page.module.css</code> y los SVG de <code>public/</code>) y se crean las carpetas propias:</p>
+<div class="arbol">gipuzkoa-a-pie-next/
+├── app/           <span class="com">← páginas (sección 5.1)</span>
+├── components/    <span class="com">← piezas reutilizables: Cabecera, Pie, TarjetaRuta…</span>
+├── contenido/     <span class="com">← los 6 textos en Markdown, copiados del blog de Jekyll</span>
+├── lib/           <span class="com">← lectura de datos y utilidades</span>
+└── public/img/    <span class="com">← las 6 fotografías y el icono</span></div>
+<p>Para convertir Markdown en HTML se instala un único paquete adicional:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code>npm install marked</code></pre></div>
+
+<h2 id="paso-2">Paso 2. Reutilizar el contenido</h2>
+<p>Los ficheros de <code>_posts/</code> del blog de Jekyll se copian en <code>contenido/</code> casi sin cambios. Cada uno empieza con una cabecera entre guiones con los datos de la ruta y continúa con el texto:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>contenido/uzturre.md (cabecera)</span></div><pre><code>---
+fecha: "2026-11-22"
+title: "Subida a Uzturre, el monte de Tolosa"
+resumen: "Desde el casco viejo hasta la ermita de Izaskun y la cruz de Uzturre, el gran balcón sobre Tolosaldea."
+zona: "Tolosa"
+imagen: /img/uzturre.jpg
+imagen_alt: "El monte Uzturre con las laderas nevadas bajo un cielo azul, visto desde Anoeta"
+foto_autor: "Aioramu"
+foto_licencia: "CC BY-SA 4.0"
+foto_url: "https://commons.wikimedia.org/wiki/File:Uzturre_mendia_Anoetatik.jpg"
+distancia: "10 km (ida y vuelta)"
+tiempo: "2 h 30 min - 3 h"
+dificultad: "Media"
+inicio: "Casco histórico de Tolosa"
+tags: [tolosa, monte, miradores]
+---
+</code></pre></div>
+<p>Los únicos cambios son que la fecha, que en Jekyll iba en el nombre del fichero, pasa a la cabecera, y que la ruta de la imagen pierde el prefijo <code>/assets</code>.</p>
+
+<h2 id="paso-3">Paso 3. La capa de datos</h2>
+<p>El fichero <code>lib/rutas.ts</code> (completo en la <a href="ficheros.html#imports">sección 5.3</a>) lee la carpeta, separa la cabecera del texto, convierte el Markdown en HTML y ofrece cinco funciones: <code>obtenerRutas</code>, <code>obtenerFichas</code>, <code>obtenerRuta</code>, <code>obtenerEtiquetas</code> y <code>fechaLarga</code>. Las utilidades que también necesita el navegador están aparte:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>lib/base.ts</span></div><pre><code>// Utilidades que pueden usarse tanto en el servidor como en el navegador.
+// (No importan "fs", por eso un Client Component puede usarlas sin error.)
+
+// Antepone el basePath a las rutas de /public cuando la web
+// se publica en una subcarpeta (por ejemplo, GitHub Pages).
+export function conBase(ruta: string): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${ruta}`;
+}</code></pre></div>
+
+<h2 id="paso-4">Paso 4. Layout y componentes comunes</h2>
+<p>El layout raíz (<a href="rutas.html#layout">sección 5.1</a>) monta la cabecera, el pie y el botón de volver arriba. El pie es el componente más sencillo:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>components/Pie.tsx</span></div><pre><code>export default function Pie() {
+  return (
+    &lt;footer className="pie"&gt;
+      &lt;div className="contenedor"&gt;
+        &lt;p&gt;
+          Aplicación de ejemplo del tutorial de Next.js · Desarrollo de Aplicaciones en Red (UNIR).
+          Textos procedentes del blog «Gipuzkoa a pie» (Actividad 1).
+        &lt;/p&gt;
+        &lt;p&gt;Fotografías de Wikimedia Commons con licencia libre; la autoría figura en cada ruta.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  );
+}</code></pre></div>
+
+<h2 id="paso-5">Paso 5. Las páginas</h2>
+<p>La portada y el listado ya se vieron en la <a href="componentes.html">sección 5.2</a>. La ficha de cada ruta completa el fichero dinámico de la sección 5.1 con la foto, la ficha técnica y el texto:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/rutas/[slug]/page.tsx (segunda parte)</span></div><pre><code>
+export default async function PaginaRuta({ params }: Props) {
+  const { slug } = await params;
+  const ruta = obtenerRuta(slug);
+  if (!ruta) notFound();
+
+  return (
+    &lt;article className="ruta"&gt;
+      &lt;header className="contenedor ruta__cabecera"&gt;
+        &lt;Link href="/rutas/" className="volver"&gt;← Todas las rutas&lt;/Link&gt;
+        &lt;p className="antetitulo"&gt;{ruta.zona} · {fechaLarga(ruta.fecha)}&lt;/p&gt;
+        &lt;h1&gt;{ruta.titulo}&lt;/h1&gt;
+        &lt;p className="entradilla"&gt;{ruta.resumen}&lt;/p&gt;
+      &lt;/header&gt;
+
+      &lt;figure className="contenedor ruta__foto"&gt;
+        &lt;div className="ruta__marco"&gt;
+          &lt;Image src={conBase(ruta.imagen)} alt={ruta.imagenAlt} fill priority sizes="(max-width: 1100px) 100vw, 1100px" /&gt;
+        &lt;/div&gt;
+        &lt;figcaption&gt;
+          Foto: &lt;a href={ruta.fotoUrl}&gt;{ruta.fotoAutor}&lt;/a&gt; ({ruta.fotoLicencia}), Wikimedia Commons
+        &lt;/figcaption&gt;
+      &lt;/figure&gt;
+
+      &lt;div className="contenedor ruta__cuerpo"&gt;
+        &lt;aside className="ficha" aria-label="Ficha de la ruta"&gt;
+          &lt;dl&gt;
+            &lt;dt&gt;Distancia&lt;/dt&gt;&lt;dd&gt;{ruta.distancia}&lt;/dd&gt;
+            &lt;dt&gt;Tiempo&lt;/dt&gt;&lt;dd&gt;{ruta.tiempo}&lt;/dd&gt;
+            &lt;dt&gt;Dificultad&lt;/dt&gt;&lt;dd&gt;{ruta.dificultad}&lt;/dd&gt;
+            &lt;dt&gt;Inicio&lt;/dt&gt;&lt;dd&gt;{ruta.inicio}&lt;/dd&gt;
+          &lt;/dl&gt;
+          &lt;ul className="etiquetas"&gt;
+            {ruta.etiquetas.map((e) =&gt; (
+              &lt;li key={e}&gt;&lt;Link href={`/etiquetas/${e}/`}&gt;#{e}&lt;/Link&gt;&lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+        &lt;/aside&gt;
+        {/* El HTML sale de nuestro propio Markdown, convertido en el build */}
+        &lt;div className="texto" dangerouslySetInnerHTML={{ __html: ruta.html }} /&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}</code></pre></div>
+<figure>
+  <img src="img/app-ruta.webp" alt="Ficha de la ruta Tolosa en sábado con título, entradilla y fotografía panorámica del Tinglado" width="1280" height="800" loading="lazy">
+  <figcaption>Figura 6.2. Ficha de la ruta «Tolosa en sábado: mercado y casco histórico».</figcaption>
+</figure>
+<p>La propiedad <code>dangerouslySetInnerHTML</code> inserta el HTML generado a partir del Markdown. Su nombre recuerda que es peligrosa si el HTML viniera de otras personas, pero aquí sale de ficheros propios convertidos al compilar.</p>
+<p>Las etiquetas siguen el mismo patrón con otra carpeta dinámica:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/etiquetas/[etiqueta]/page.tsx</span></div><pre><code>import type { Metadata } from "next";
+import Link from "next/link";
+import TarjetaRuta from "@/components/TarjetaRuta";
+import { obtenerRutas, obtenerEtiquetas } from "@/lib/rutas";
+
+type Props = { params: Promise&lt;{ etiqueta: string }&gt; };
+
+export function generateStaticParams() {
+  return obtenerEtiquetas().map((e) =&gt; ({ etiqueta: e.nombre }));
+}
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise&lt;Metadata&gt; {
+  const { etiqueta } = await params;
+  return { title: `#${etiqueta}` };
+}
+
+export default async function PaginaEtiqueta({ params }: Props) {
+  const { etiqueta } = await params;
+  const rutas = obtenerRutas().filter((r) =&gt; r.etiquetas.includes(etiqueta));
+  return (
+    &lt;section className="contenedor bloque"&gt;
+      &lt;Link href="/etiquetas/" className="volver"&gt;← Todas las etiquetas&lt;/Link&gt;
+      &lt;h1&gt;#{etiqueta}&lt;/h1&gt;
+      &lt;p className="entradilla"&gt;{rutas.length} {rutas.length === 1 ? "ruta" : "rutas"} con esta etiqueta.&lt;/p&gt;
+      &lt;div className="rejilla"&gt;
+        {rutas.map((r) =&gt; &lt;TarjetaRuta key={r.slug} ruta={r} /&gt;)}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<div class="figura-pareja">
+  <figure>
+    <img src="img/app-etiquetas.webp" alt="Página de etiquetas con una nube de etiquetas como tolosa, donostia o acantilados y el número de rutas de cada una" width="1280" height="800" loading="lazy">
+    <figcaption>Figura 6.3. Índice de etiquetas.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/app-sobre.webp" alt="Página Sobre la aplicación con la lista de técnicas de Next.js que muestra el ejemplo" width="1280" height="800" loading="lazy">
+    <figcaption>Figura 6.4. Página «Sobre la app», que lee <code>NEXT_PUBLIC_NOMBRE_SITIO</code>.</figcaption>
+  </figure>
+</div>
+
+<h2 id="paso-6">Paso 6. Estilos</h2>
+<p>Todo el diseño está en <code>app/globals.css</code>, organizado por bloques (variables, cabecera, portada, tarjetas, filtro, ficha, pie). Recupera la paleta del blog de Jekyll, azul mar y verde monte, para que se reconozca como la misma web. Las tarjetas usan <code>grid</code> con <code>auto-fill</code>, de modo que pasan de tres columnas a una sola en el móvil sin reglas adicionales:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/globals.css (variables)</span></div><pre><code>/* Estilos globales de la aplicación de ejemplo */
+:root {
+  --mar: #1b5a73;
+  --mar-oscuro: #123e50;
+  --monte: #4f8a5e;
+  --arena: #f6f2ea;
+  --papel: #fffdf9;
+  --tinta: #1f2a2e;
+  --gris: #5b6a70;
+  --linea: #e3ddd2;
+  --radio: 14px;
+  --sombra: 0 10px 30px rgba(18, 62, 80, 0.12);
+}
+* { box-sizing: border-box; }</code></pre></div>
+<div class="figura-pareja">
+  <figure>
+    <img src="img/movil-inicio.webp" alt="Portada de la aplicación vista en un móvil" width="390" height="844" loading="lazy">
+    <figcaption>Figura 6.5. Portada en un móvil de 390 píxeles.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/movil-ruta.webp" alt="Ficha de la ruta de Uzturre vista en un móvil" width="390" height="844" loading="lazy">
+    <figcaption>Figura 6.6. Ficha de Uzturre en el móvil.</figcaption>
+  </figure>
+</div>
+
+<h2 id="paso-7">Paso 7. Comprobar</h2>
+<p>Antes de publicar se revisa el código con ESLint y se compila. Las dos órdenes terminaron sin errores ni avisos:</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm run lint</span>
+&gt; gipuzkoa-a-pie-next@0.1.0 lint
+&gt; eslint</code></pre></div>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm run build</span>
+&gt; gipuzkoa-a-pie-next@0.1.0 build
+&gt; next build
+
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 44ms
+- Experiments (use with caution):
+  ⨯ agentUpgrade
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.9s
+  Running TypeScript ...
+  Finished TypeScript in 3.2s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/26) ...
+  Generating static pages using 1 worker (6/26) 
+  Generating static pages using 1 worker (12/26) 
+  Generating static pages using 1 worker (19/26) 
+✓ Generating static pages using 1 worker (26/26) in 660ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /api/rutas.json
+├ ○ /etiquetas
+├   /etiquetas/[etiqueta]
+│ ├ ● /etiquetas/acantilados
+│ ├ ● /etiquetas/arte
+│ ├ ● /etiquetas/donostia
+│ └ ● [+9 more paths]
+├ ○ /rutas
+├   /rutas/[slug]
+│ ├ ● /rutas/uzturre
+│ ├ ● /rutas/tolosa-mercado
+│ ├ ● /rutas/flysch-zumaia
+│ └ ● [+3 more paths]
+└ ○ /sobre
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)</code></pre></div>
+<p>Next.js informa de 26 páginas generadas. Entre ellas están las 6 fichas de ruta y las 12 páginas de etiqueta, marcadas con <code>●</code> porque salen de <code>generateStaticParams</code>; el resto son la portada, los listados, la página «Sobre», la API y las páginas internas de error.</p>
+<p>El código completo está en la carpeta <a href="https://github.com/ymintegui/tutorial-nextjs/tree/main/codigo/gipuzkoa-a-pie-next"><code>codigo/gipuzkoa-a-pie-next</code></a> del repositorio en GitHub. Para probarlo en otro ordenador basta con <code>npm install</code> y <code>npm run dev</code>.</p>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

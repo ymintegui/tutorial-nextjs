@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2. Instalación · Next.js paso a paso</title>
+  <meta name="description" content="Requisitos, versiones, rutas, variables de entorno y base de datos en Next.js 16.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Empezar</p>
+<h1>2. Instalación</h1>
+<p class="entradilla">Next.js no se instala en el sistema como un programa: se añade a cada proyecto. Lo único que necesita el ordenador es Node.js, que trae consigo el gestor de paquetes npm.</p>
+
+<h2 id="se-precisa">¿Se precisa instalación?</h2>
+<p>Sí, pero es corta. Hay que distinguir dos niveles:</p>
+<ol>
+  <li><strong>En el ordenador</strong>: Node.js (entorno que ejecuta JavaScript fuera del navegador) y npm. Se instalan una sola vez.</li>
+  <li><strong>En cada proyecto</strong>: los paquetes <code>next</code>, <code>react</code> y <code>react-dom</code>. npm los descarga en la carpeta <code>node_modules</code> del propio proyecto, así que dos proyectos pueden usar versiones distintas sin interferir.</li>
+</ol>
+<p>No hace falta instalar Next.js de forma global. La orden <code>npx</code>, incluida con npm, descarga y ejecuta en el momento la herramienta <code>create-next-app</code>.</p>
+
+<h2 id="pasos">Pasos de instalación</h2>
+<ol class="pasos">
+  <li><strong>Descargar Node.js</strong> desde <a href="https://nodejs.org/es">nodejs.org</a> (OpenJS Foundation, s. f.). Se recomienda la versión LTS (de soporte prolongado). En Windows y macOS basta con el instalador; en Linux puede usarse el gestor de paquetes de la distribución o <code>nvm</code>.</li>
+  <li><strong>Ejecutar el instalador</strong> con las opciones por defecto. En Windows deja marcada la casilla que añade Node.js a la variable <code>PATH</code>.</li>
+  <li><strong>Abrir una terminal nueva</strong> (PowerShell en Windows, Terminal en macOS o Linux) y comprobar las versiones:
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">node -v</span>
+v20.20.2
+<span class="prompt">$ </span><span class="orden">npm -v</span>
+10.8.2</code></pre></div>
+  </li>
+  <li><strong>Instalar un editor</strong>. Cualquiera sirve; Visual Studio Code es gratuito y reconoce JSX y TypeScript sin extensiones.</li>
+  <li><strong>Crear el proyecto</strong> con <code>npx create-next-app@latest</code>, que se explica en la sección 4.</li>
+</ol>
+
+<h2 id="versiones">Versiones</h2>
+<p>Next.js 16 necesita como mínimo <strong>Node.js 20.9</strong> y funciona en macOS, Windows (también con WSL) y Linux (Vercel, s. f.-a). Este tutorial se ha hecho con las siguientes versiones, que son las que quedan fijadas en el fichero <code>package.json</code> de la aplicación de ejemplo:</p>
+<div class="tabla"><table>
+  <thead><tr><th>Componente</th><th>Versión usada</th><th>Comentario</th></tr></thead>
+  <tbody>
+    <tr><td>Node.js</td><td>20.20.2</td><td>Cumple el mínimo de 20.9.</td></tr>
+    <tr><td>npm</td><td>10.8.2</td><td>Viene con Node.js.</td></tr>
+    <tr><td>Next.js</td><td>16.5.1</td><td>Última versión estable al preparar el tutorial (diciembre de 2026).</td></tr>
+    <tr><td>React y React DOM</td><td>19.3.1</td><td>Los instala <code>create-next-app</code>.</td></tr>
+    <tr><td>TypeScript</td><td>5.9.3</td><td>Solo en desarrollo.</td></tr>
+    <tr><td>marked</td><td>18.4.1</td><td>Convierte Markdown en HTML en el ejemplo.</td></tr>
+  </tbody>
+</table></div>
+<p>La lista completa puede consultarse dentro del proyecto con <code>npm ls</code>:</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm ls --depth=0</span>
+gipuzkoa-a-pie-next@0.1.0 ~/act2-nextjs/gipuzkoa-a-pie-next
++-- @types/node@20.19.43
++-- @types/react-dom@19.3.0
++-- @types/react@19.3.3
++-- eslint-config-next@16.5.1
++-- eslint@10.17.0
++-- marked@18.4.1
++-- next@16.5.1
++-- react-dom@19.3.1
++-- react@19.3.1
+`-- typescript@5.9.3</code></pre></div>
+<p>En <code>package.json</code>, un número sin símbolo (<code>"next": "16.5.1"</code>) fija la versión exacta; con acento circunflejo (<code>"^5"</code>) se aceptan actualizaciones menores. Para actualizar Next.js más adelante se puede usar <code>npm install next@latest</code>.</p>
+
+<h2 id="rutas">Rutas</h2>
+<p>Conviene saber dónde queda cada cosa:</p>
+<div class="tabla"><table>
+  <thead><tr><th>Elemento</th><th>Ubicación habitual</th></tr></thead>
+  <tbody>
+    <tr><td>Node.js en Windows</td><td><code>C:\Program Files\nodejs\</code></td></tr>
+    <tr><td>Node.js en macOS y Linux</td><td><code>/usr/local/bin/node</code> (o dentro de <code>~/.nvm</code> si se usa nvm)</td></tr>
+    <tr><td>Paquetes del proyecto</td><td><code>mi-proyecto/node_modules/</code>, que nunca se sube al repositorio</td></tr>
+    <tr><td>Páginas y componentes</td><td><code>mi-proyecto/app/</code></td></tr>
+    <tr><td>Ficheros estáticos (imágenes, iconos)</td><td><code>mi-proyecto/public/</code>, accesibles desde la raíz de la web</td></tr>
+    <tr><td>Resultado de la compilación</td><td><code>mi-proyecto/.next/</code> y, con exportación estática, <code>mi-proyecto/out/</code></td></tr>
+  </tbody>
+</table></div>
+<p>Para saber qué Node.js se está usando realmente: <code>where node</code> en Windows o <code>which node</code> en macOS y Linux.</p>
+
+<h2 id="variables-entorno">Variables de entorno</h2>
+<h3 id="variables-sistema">En el sistema</h3>
+<p>La única imprescindible es <code>PATH</code>, que permite escribir <code>node</code> y <code>npm</code> desde cualquier carpeta. El instalador la configura solo. Si después de instalar la terminal responde «no se reconoce el comando», casi siempre basta con cerrarla y abrir otra.</p>
+<h3 id="variables-proyecto">En el proyecto</h3>
+<p>Next.js lee variables de entorno de ficheros <code>.env</code> situados en la raíz del proyecto. Si una variable aparece en varios sitios, gana el primero de esta lista (Vercel, s. f.-c):</p>
+<ol>
+  <li>Las variables ya definidas en el sistema (<code>process.env</code>).</li>
+  <li><code>.env.development.local</code> o <code>.env.production.local</code>, según el modo.</li>
+  <li><code>.env.local</code>, para valores propios de cada ordenador.</li>
+  <li><code>.env.development</code> o <code>.env.production</code>.</li>
+  <li><code>.env</code>, con los valores por defecto.</li>
+</ol>
+<p>Hay una regla que conviene recordar: <strong>por defecto las variables solo existen en el servidor</strong>. Para que una variable llegue al navegador su nombre debe empezar por <code>NEXT_PUBLIC_</code>; en ese caso Next.js sustituye su valor dentro del código al compilar. Por eso nunca debe ponerse una contraseña en una variable <code>NEXT_PUBLIC_</code>.</p>
+<p>La aplicación de ejemplo usa dos variables públicas: el nombre del sitio y la subcarpeta de publicación.</p>
+<div class="codigo"><div class="codigo__cabecera"><span>.env.example</span></div><pre><code># Copia este fichero como .env.local y ajusta los valores
+NEXT_PUBLIC_NOMBRE_SITIO="Gipuzkoa a pie"
+# Solo para publicar en una subcarpeta, por ejemplo GitHub Pages:
+# NEXT_PUBLIC_BASE_PATH="/tutorial-nextjs/demo"</code></pre></div>
+<p>Al arrancar, Next.js indica qué ficheros de entorno ha cargado con la línea <code>Environments: .env.local</code>.</p>
+
+<h2 id="base-datos">¿Se precisa base de datos?</h2>
+<p><strong>No.</strong> Next.js no incluye ni exige ninguna base de datos. Las páginas pueden obtener sus datos de ficheros, de una API externa o de una base de datos, a elección del proyecto.</p>
+<p>Si se necesita una, se instala el cliente correspondiente (por ejemplo, <code>pg</code> para PostgreSQL o un ORM como Prisma) y se consulta desde un Server Component o un Route Handler. Como ese código se ejecuta en el servidor, las credenciales y las consultas no viajan al navegador (Vercel, s. f.-d). La dirección de conexión se guardaría en <code>.env.local</code> sin el prefijo <code>NEXT_PUBLIC_</code>.</p>
+<p>La aplicación de ejemplo no usa base de datos: el contenido son seis ficheros Markdown, igual que en el blog de Jekyll. Así se puede publicar como web estática y gratuita.</p>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

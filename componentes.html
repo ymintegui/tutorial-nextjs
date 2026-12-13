@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.2 Servidor y cliente · Next.js paso a paso</title>
+  <meta name="description" content="Server Components y Client Components en Next.js: qué se ejecuta dónde y cómo se combinan.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Funcionamiento</p>
+<h1>5.2 Funcionamiento: servidor y cliente</h1>
+<p class="entradilla">La idea más importante del App Router es que cada componente se ejecuta en un sitio concreto: en el servidor o en el navegador. Elegir bien decide qué código llega a la persona que visita la web.</p>
+
+<h2 id="componentes">Componentes en dos frases</h2>
+<p>Un componente de React es una función que recibe datos (<em>props</em>) y devuelve la interfaz en JSX. Se usa como si fuera una etiqueta HTML nueva: si existe la función <code>TarjetaRuta</code>, se puede escribir <code>&lt;TarjetaRuta ruta={r} /&gt;</code> tantas veces como haga falta (Meta Open Source, s. f.).</p>
+
+<h2 id="servidor">Server Components (por defecto)</h2>
+<p>En la carpeta <code>app/</code>, <strong>todos los componentes son de servidor salvo que se diga lo contrario</strong> (Vercel, s. f.-e). Se ejecutan en el servidor, o una sola vez al compilar si la página es estática, y al navegador solo llega el HTML resultante. Por eso pueden:</p>
+<ul>
+  <li>leer ficheros del disco con <code>fs</code>, como hace la aplicación de ejemplo con los textos en Markdown;</li>
+  <li>consultar una base de datos o usar claves secretas sin exponerlas;</li>
+  <li>ser funciones <code>async</code> y esperar datos con <code>await</code>.</li>
+</ul>
+<p>La portada de la aplicación de ejemplo es un Server Component: llama a <code>obtenerRutas()</code>, que lee la carpeta <code>contenido/</code>, y dibuja las tres últimas rutas.</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/page.tsx</span></div><pre><code>import Link from "next/link";
+import TarjetaRuta from "@/components/TarjetaRuta";
+import { obtenerRutas, conBase } from "@/lib/rutas";
+
+// Server Component: se ejecuta en el servidor (o en el build) y lee los ficheros
+export default function Inicio() {
+  const rutas = obtenerRutas();
+  const recientes = rutas.slice(0, 3);
+  const destacada = rutas.find((r) =&gt; r.slug === "tolosa-mercado") ?? rutas[0];
+
+  return (
+    &lt;&gt;
+      &lt;section className="portada" style={{ backgroundImage: `url(${conBase(destacada.imagen)})` }}&gt;
+        &lt;div className="contenedor portada__texto"&gt;
+          &lt;p className="antetitulo"&gt;Rutas cortas · Gipuzkoa y Tolosa&lt;/p&gt;
+          &lt;h1&gt;Gipuzkoa a pie&lt;/h1&gt;
+          &lt;p&gt;
+            {rutas.length} paseos por la costa y el interior que se hacen en pocas horas y sin material
+            especial. Ahora, construidos con Next.js.
+          &lt;/p&gt;
+          &lt;Link href="/rutas/" className="boton"&gt;
+            Ver todas las rutas
+          &lt;/Link&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section className="contenedor bloque"&gt;
+        &lt;h2&gt;Últimas rutas&lt;/h2&gt;
+        &lt;div className="rejilla"&gt;
+          {recientes.map((r) =&gt; (
+            &lt;TarjetaRuta key={r.slug} ruta={r} /&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+
+<h2 id="cliente">Client Components</h2>
+<p>Lo que necesita reaccionar a la persona usuaria (estado, clics, lo que se escribe en un campo o el desplazamiento de la página) debe ejecutarse en el navegador. Para ello se escribe <code>"use client"</code> en la primera línea del fichero. Ese componente, y todo lo que importe, se envía también como JavaScript al navegador.</p>
+<p>El buscador de la página de rutas es un Client Component. Guarda el texto escrito y el nivel elegido con <code>useState</code>, y filtra la lista cada vez que cambian:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>components/FiltroRutas.tsx</span></div><pre><code>"use client"; // se ejecuta en el navegador porque reacciona a lo que escribe el usuario
+
+import { useState } from "react";
+import TarjetaRuta, { type DatosTarjeta } from "./TarjetaRuta";
+
+const niveles = ["Todas", "Baja", "Media"] as const;
+
+export default function FiltroRutas({ rutas }: { rutas: DatosTarjeta[] }) {
+  const [texto, setTexto] = useState("");
+  const [nivel, setNivel] = useState&lt;(typeof niveles)[number]&gt;("Todas");
+
+  const busqueda = texto.trim().toLowerCase();
+  const visibles = rutas.filter(
+    (r) =&gt;
+      (nivel === "Todas" || r.dificultad === nivel) &amp;&amp;
+      (busqueda === "" || `${r.titulo} ${r.zona} ${r.resumen}`.toLowerCase().includes(busqueda)),
+  );
+
+  return (
+    &lt;&gt;
+      &lt;div className="filtro" role="search"&gt;
+        &lt;label&gt;
+          Buscar
+          &lt;input
+            type="search"
+            value={texto}
+            onChange={(e) =&gt; setTexto(e.target.value)}
+            placeholder="Tolosa, acantilados, mercado…"
+          /&gt;
+        &lt;/label&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Dificultad&lt;/legend&gt;
+          {niveles.map((n) =&gt; (
+            &lt;button
+              key={n}
+              type="button"
+              className={n === nivel ? "chip chip--activo" : "chip"}
+              aria-pressed={n === nivel}
+              onClick={() =&gt; setNivel(n)}
+            &gt;
+              {n}
+            &lt;/button&gt;
+          ))}
+        &lt;/fieldset&gt;
+      &lt;/div&gt;
+      &lt;p className="contador" aria-live="polite"&gt;
+        {visibles.length} {visibles.length === 1 ? "ruta" : "rutas"}
+      &lt;/p&gt;
+      &lt;div className="rejilla"&gt;
+        {visibles.map((r) =&gt; (
+          &lt;TarjetaRuta key={r.slug} ruta={r} /&gt;
+        ))}
+      &lt;/div&gt;
+      {visibles.length === 0 &amp;&amp; &lt;p className="vacio"&gt;No hay rutas con ese criterio.&lt;/p&gt;}
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<figure>
+  <img src="img/app-filtro.webp" alt="Página Todas las rutas con la palabra tolosa escrita en el buscador y dos rutas como resultado" width="1280" height="800" loading="lazy">
+  <figcaption>Figura 5.2. Al escribir «tolosa», el filtro deja solo dos rutas sin pedir nada al servidor.</figcaption>
+</figure>
+
+<h2 id="combinar">Cómo se combinan</h2>
+<p>Lo habitual es que el servidor prepare los datos y se los pase a un componente de cliente pequeño. La página <code>/rutas/</code> lo hace así:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/rutas/page.tsx</span></div><pre><code>import type { Metadata } from "next";
+import FiltroRutas from "@/components/FiltroRutas";
+import { obtenerFichas } from "@/lib/rutas";
+
+export const metadata: Metadata = { title: "Rutas" };
+
+export default function PaginaRutas() {
+  // El servidor prepara los datos y se los pasa al componente de cliente
+  const rutas = obtenerFichas();
+  return (
+    &lt;section className="contenedor bloque"&gt;
+      &lt;h1&gt;Todas las rutas&lt;/h1&gt;
+      &lt;p className="entradilla"&gt;Filtra por dificultad o busca por lugar.&lt;/p&gt;
+      &lt;FiltroRutas rutas={rutas} /&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<p>La página lee los ficheros en el servidor, quita el texto completo de cada ruta (no hace falta para las tarjetas) y entrega el resto a <code>FiltroRutas</code>. El navegador recibe la lista ya dibujada en HTML y, además, el código del buscador para que sea interactivo.</p>
+
+<div class="tabla"><table>
+  <thead><tr><th></th><th>Server Component</th><th>Client Component</th></tr></thead>
+  <tbody>
+    <tr><td>Cómo se declara</td><td>Por defecto</td><td><code>"use client"</code> al principio</td></tr>
+    <tr><td>Dónde se ejecuta</td><td>Servidor o compilación</td><td>Servidor (primer HTML) y navegador</td></tr>
+    <tr><td>Puede usar <code>fs</code>, bases de datos, secretos</td><td>Sí</td><td>No</td></tr>
+    <tr><td>Puede usar <code>useState</code>, <code>onClick</code>, <code>window</code></td><td>No</td><td>Sí</td></tr>
+    <tr><td>En el ejemplo</td><td>Todas las páginas, <code>Cabecera</code>, <code>Pie</code>, <code>TarjetaRuta</code></td><td><code>FiltroRutas</code>, <code>BotonArriba</code></td></tr>
+  </tbody>
+</table></div>
+
+<div class="nota nota--aviso">
+  <span class="nota__titulo">La frontera importa</span>
+  <p>Un Client Component no puede importar código que use <code>fs</code>, aunque sea de forma indirecta. Durante el tutorial ocurrió exactamente eso y la compilación falló; el error y su solución están en la <a href="errores.html#fs-cliente">sección 8</a>.</p>
+</div>
+
+<h2 id="boton-arriba">Otro ejemplo: volver arriba</h2>
+<p>El botón de volver arriba necesita saber cuánto se ha desplazado la página, algo que solo sabe el navegador. Por eso también es un Client Component, con <code>useEffect</code> para escuchar el desplazamiento:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>components/BotonArriba.tsx</span></div><pre><code>"use client"; // componente de cliente: usa estado y eventos del navegador
+
+import { useEffect, useState } from "react";
+
+export default function BotonArriba() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() =&gt; {
+    const alDesplazar = () =&gt; setVisible(window.scrollY &gt; 400);
+    window.addEventListener("scroll", alDesplazar, { passive: true });
+    return () =&gt; window.removeEventListener("scroll", alDesplazar);
+  }, []);
+
+  return (
+    &lt;button
+      type="button"
+      className={`arriba ${visible ? "arriba--visible" : ""}`}
+      onClick={() =&gt; window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Volver arriba"
+    &gt;
+      ↑
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

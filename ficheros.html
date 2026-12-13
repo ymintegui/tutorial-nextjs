@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5.3 Editar y referenciar ficheros · Next.js paso a paso</title>
+  <meta name="description" content="Recarga en caliente, imports con alias, la carpeta public y los Route Handlers como punto de acceso para otras aplicaciones.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Funcionamiento</p>
+<h1>5.3 Funcionamiento: editar y referenciar ficheros</h1>
+<p class="entradilla">Esta sección responde a dos preguntas prácticas: cómo se editan los ficheros mientras la aplicación está en marcha y cómo se usan unos ficheros desde otros, o desde otras aplicaciones.</p>
+
+<h2 id="editar">Editar ficheros: recarga en caliente</h2>
+<p>Con <code>npm run dev</code> en marcha, cualquier fichero del proyecto se edita con un editor normal. Al guardar:</p>
+<ol>
+  <li>Turbopack, el empaquetador de Next.js, detecta el cambio y recompila solo lo afectado. En la terminal aparece una línea como <code>✓ Compiled in 261ms</code>.</li>
+  <li>El navegador recibe la actualización sin recargar la página entera (<em>Fast Refresh</em>). Si se estaba escribiendo en el buscador, el texto se conserva.</li>
+  <li>Si hay un error, se muestra sobre la página con el fichero y la línea; al corregirlo desaparece solo.</li>
+</ol>
+<p>Hay dos excepciones: los cambios en <code>next.config.ts</code> y en los ficheros <code>.env</code> obligan a parar el servidor (<kbd>Ctrl</kbd> + <kbd>C</kbd>) y volver a arrancarlo.</p>
+<div class="tabla"><table>
+  <thead><tr><th>Para cambiar…</th><th>Se edita…</th></tr></thead>
+  <tbody>
+    <tr><td>El texto de una ruta</td><td><code>contenido/nombre-ruta.md</code></td></tr>
+    <tr><td>Los colores o tipografías</td><td><code>app/globals.css</code></td></tr>
+    <tr><td>El menú</td><td><code>components/Cabecera.tsx</code> (lista <code>enlaces</code>)</td></tr>
+    <tr><td>El diseño de la ficha de ruta</td><td><code>app/rutas/[slug]/page.tsx</code></td></tr>
+    <tr><td>El nombre del sitio</td><td><code>.env.local</code> y reiniciar</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="imports">Referenciar código: <code>import</code> y alias</h2>
+<p>Dentro del proyecto, un fichero usa otro con <code>import</code>. El alias <code>@/</code>, configurado en <code>tsconfig.json</code>, apunta a la raíz del proyecto, de modo que la ruta es la misma desde cualquier carpeta:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/rutas/[slug]/page.tsx (imports)</span></div><pre><code>import Image from "next/image";                 // paquete de Next.js
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { obtenerRutas, obtenerRuta, conBase, fechaLarga } from "@/lib/rutas";  // fichero propio</code></pre></div>
+<p>La lógica de datos está en un único módulo, <code>lib/rutas.ts</code>, y todas las páginas la importan. Si mañana el contenido pasara a una base de datos, solo habría que cambiar este fichero:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>lib/rutas.ts</span></div><pre><code>// Capa de datos de la aplicación.
+// Lee los ficheros Markdown de /contenido en el servidor (durante el build)
+// y los convierte en objetos que usan las páginas.
+import fs from "node:fs";
+import path from "node:path";
+import { marked } from "marked";
+export { conBase } from "./base";
+
+export type Ruta = {
+  slug: string;
+  titulo: string;
+  resumen: string;
+  fecha: string;
+  zona: string;
+  imagen: string;
+  imagenAlt: string;
+  fotoAutor: string;
+  fotoLicencia: string;
+  fotoUrl: string;
+  distancia: string;
+  tiempo: string;
+  dificultad: "Baja" | "Media" | "Alta";
+  inicio: string;
+  etiquetas: string[];
+  html: string;
+};
+
+const CARPETA = path.join(process.cwd(), "contenido");
+
+// Separa la cabecera YAML sencilla (clave: "valor") del cuerpo Markdown.
+function leerCabecera(texto: string) {
+  const partes = texto.split(/^---\s*$/m);
+  const cabecera = partes[1] ?? "";
+  const cuerpo = partes.slice(2).join("---");
+  const datos: Record&lt;string, string | string[]&gt; = {};
+  for (const linea of cabecera.split("\n")) {
+    const i = linea.indexOf(":");
+    if (i === -1) continue;
+    const clave = linea.slice(0, i).trim();
+    let valor = linea.slice(i + 1).trim();
+    if (valor.startsWith("[")) {
+      datos[clave] = valor.slice(1, -1).split(",").map((v) =&gt; v.trim());
+    } else {
+      valor = valor.replace(/^"|"$/g, "");
+      datos[clave] = valor;
+    }
+  }
+  return { datos, cuerpo };
+}
+
+function convertir(fichero: string): Ruta {
+  const texto = fs.readFileSync(path.join(CARPETA, fichero), "utf8");
+  const { datos, cuerpo } = leerCabecera(texto);
+  const d = datos as Record&lt;string, string&gt;;
+  return {
+    slug: fichero.replace(/\.md$/, ""),
+    titulo: d.title,
+    resumen: d.resumen,
+    fecha: d.fecha,
+    zona: d.zona,
+    imagen: d.imagen,
+    imagenAlt: d.imagen_alt,
+    fotoAutor: d.foto_autor,
+    fotoLicencia: d.foto_licencia,
+    fotoUrl: d.foto_url,
+    distancia: d.distancia,
+    tiempo: d.tiempo,
+    dificultad: d.dificultad as Ruta["dificultad"],
+    inicio: d.inicio,
+    etiquetas: (datos.tags as string[]) ?? [],
+    html: marked.parse(cuerpo, { async: false }) as string,
+  };
+}
+
+// Todas las rutas, de la más reciente a la más antigua.
+export function obtenerRutas(): Ruta[] {
+  return fs
+    .readdirSync(CARPETA)
+    .filter((f) =&gt; f.endsWith(".md"))
+    .map(convertir)
+    .sort((a, b) =&gt; b.fecha.localeCompare(a.fecha));
+}
+
+// Igual que obtenerRutas, pero sin el HTML del cuerpo (menos datos que enviar).
+export function obtenerFichas(): Omit&lt;Ruta, "html"&gt;[] {
+  return obtenerRutas().map((r) =&gt; {
+    const ficha: Partial&lt;Ruta&gt; = { ...r };
+    delete ficha.html;
+    return ficha as Omit&lt;Ruta, "html"&gt;;
+  });
+}
+
+export function obtenerRuta(slug: string): Ruta | undefined {
+  return obtenerRutas().find((r) =&gt; r.slug === slug);
+}
+
+export function obtenerEtiquetas(): { nombre: string; total: number }[] {
+  const cuenta = new Map&lt;string, number&gt;();
+  for (const r of obtenerRutas()) {
+    for (const e of r.etiquetas) cuenta.set(e, (cuenta.get(e) ?? 0) + 1);
+  }
+  return [...cuenta.entries()]
+    .map(([nombre, total]) =&gt; ({ nombre, total }))
+    .sort((a, b) =&gt; a.nombre.localeCompare(b.nombre));
+}
+
+export function fechaLarga(iso: string): string {
+  return new Date(iso + "T12:00:00").toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}</code></pre></div>
+
+<h2 id="public">Referenciar ficheros estáticos: la carpeta <code>public/</code></h2>
+<p>Todo lo que se guarda en <code>public/</code> se sirve tal cual desde la raíz de la web. La imagen <code>public/img/tolosa.jpg</code> está en <code>/img/tolosa.jpg</code>, y así se escribe en el Markdown de cada ruta. Para mostrarla se usa el componente <code>Image</code>, que añade carga diferida y reserva el espacio para que la página no salte:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>components/TarjetaRuta.tsx</span></div><pre><code>import Link from "next/link";
+import Image from "next/image";
+import { conBase } from "@/lib/base";
+import type { Ruta } from "@/lib/rutas"; // solo el tipo: no arrastra "fs" al navegador
+
+// Recibe solo los datos que necesita para no enviar el HTML completo al cliente
+export type DatosTarjeta = Pick&lt;
+  Ruta,
+  "slug" | "titulo" | "resumen" | "zona" | "imagen" | "imagenAlt" | "distancia" | "tiempo" | "dificultad"
+&gt;;
+
+export default function TarjetaRuta({ ruta }: { ruta: DatosTarjeta }) {
+  return (
+    &lt;article className="tarjeta"&gt;
+      &lt;Link href={`/rutas/${ruta.slug}/`} className="tarjeta__enlace"&gt;
+        &lt;div className="tarjeta__foto"&gt;
+          &lt;Image src={conBase(ruta.imagen)} alt={ruta.imagenAlt} fill sizes="(max-width: 700px) 100vw, 33vw" /&gt;
+          &lt;span className={`nivel nivel--${ruta.dificultad.toLowerCase()}`}&gt;{ruta.dificultad}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div className="tarjeta__cuerpo"&gt;
+          &lt;p className="tarjeta__zona"&gt;{ruta.zona}&lt;/p&gt;
+          &lt;h3&gt;{ruta.titulo}&lt;/h3&gt;
+          &lt;p&gt;{ruta.resumen}&lt;/p&gt;
+          &lt;p className="tarjeta__datos"&gt;
+            {ruta.distancia} · {ruta.tiempo}
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/Link&gt;
+    &lt;/article&gt;
+  );
+}</code></pre></div>
+<p>La función <code>conBase()</code> existe porque, cuando la web se publica en una subcarpeta (GitHub Pages), Next.js añade esa subcarpeta a los enlaces pero <strong>no</strong> a la ruta de las imágenes de <code>next/image</code>; la documentación indica que hay que añadirla a mano (Vercel, s. f.-f).</p>
+
+<h2 id="otras-aplicaciones">Referenciar desde otras aplicaciones: Route Handlers</h2>
+<p>Para que otra aplicación (una app móvil, una hoja de cálculo o un script) use los datos, Next.js permite crear puntos de acceso HTTP con ficheros <code>route.ts</code>. Cada función exportada con el nombre de un método HTTP responde a ese método:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>app/api/rutas.json/route.ts</span></div><pre><code>import { obtenerFichas } from "@/lib/rutas";
+
+// La carpeta se llama "rutas.json" para que el fichero generado tenga extensión .json
+// Con output: "export", el GET se ejecuta una vez en el build y se guarda como fichero
+export const dynamic = "force-static";
+
+export function GET() {
+  const rutas = obtenerFichas();
+  return Response.json({ total: rutas.length, rutas });
+}</code></pre></div>
+<p>Con la exportación estática solo se admite <code>GET</code>, que se ejecuta una vez al compilar y se guarda como fichero (Vercel, s. f.-g). El resultado es un JSON con las seis rutas:</p>
+<figure>
+  <img src="img/app-json.webp" alt="El navegador muestra el JSON con total 6 y la lista de rutas con slug, título, resumen y demás campos" width="1280" height="800" loading="lazy">
+  <figcaption>Figura 5.3. Respuesta de <code>/api/rutas.json</code> en el navegador.</figcaption>
+</figure>
+<p>Cualquier otra web puede leerlo con una línea de JavaScript:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>Otra aplicación (JavaScript en el navegador)</span></div><pre><code>const respuesta = await fetch("https://ymintegui.github.io/tutorial-nextjs/demo/api/rutas.json");
+const datos = await respuesta.json();
+console.log(datos.total); // 6</code></pre></div>
+<p>Con un servidor Node.js (sin exportación estática) los Route Handlers pueden además recibir datos con <code>POST</code>, leer cabeceras o consultar una base de datos en cada petición.</p>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

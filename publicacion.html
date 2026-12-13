@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7. Compilar y publicar · Next.js paso a paso</title>
+  <meta name="description" content="Exportación estática de Next.js y publicación en GitHub Pages con basePath.">
+  <meta name="author" content="Yolanda Mintegui Soroa">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado: se aplica antes de pintar para evitar parpadeos -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.tema="oscuro";}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="marco">
+    <aside class="lateral" id="menu-lateral" aria-label="Índice del tutorial"><noscript><ul class="menu"><li><a href="index.html">Next.js paso a paso · Tutorial</a></li><li><a href="justificacion.html">1. Justificación</a></li><li><a href="instalacion.html">2. Instalación</a></li><li><a href="hola-mundo.html">3. Primeros pasos: Hola Mundo</a></li><li><a href="aplicacion-base.html">4. Crear la aplicación base</a></li><li><a href="rutas.html">5.1 Páginas, rutas y layouts</a></li><li><a href="componentes.html">5.2 Servidor y cliente</a></li><li><a href="ficheros.html">5.3 Editar y referenciar ficheros</a></li><li><a href="ejemplo.html">6. Aplicación de ejemplo</a></li><li><a href="publicacion.html">7. Compilar y publicar</a></li><li><a href="errores.html">8. Errores frecuentes</a></li><li><a href="conclusiones.html">9. Conclusiones</a></li><li><a href="referencias.html">Referencias</a></li><li><a href="sobre.html">Sobre este tutorial</a></li></ul></noscript></aside>
+    <main class="contenido" id="contenido">
+      <div class="contenido__interior">
+        <p class="migas"><a href="index.html">Inicio</a> / Aplicación de ejemplo</p>
+<h1>7. Compilar y publicar</h1>
+<p class="entradilla">Una aplicación Next.js puede publicarse con su propio servidor Node.js o, si no necesita calcular nada en cada visita, como una web estática. La aplicación de ejemplo encaja en el segundo caso y se publica gratis en GitHub Pages, igual que el blog de la Actividad 1.</p>
+
+<h2 id="opciones">Opciones de publicación</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Forma</th><th>Qué se sube</th><th>Admite</th></tr></thead>
+  <tbody>
+    <tr><td>Servidor Node.js (<code>next build</code> + <code>next start</code>)</td><td>El proyecto en un servidor o VPS</td><td>Todo: páginas por petición, POST, Server Actions…</td></tr>
+    <tr><td>Plataforma gestionada (Vercel, Netlify…)</td><td>El repositorio; la plataforma compila</td><td>Todo, sin administrar el servidor</td></tr>
+    <tr><td>Exportación estática (<code>output: "export"</code>)</td><td>La carpeta <code>out/</code></td><td>Páginas generadas al compilar y GET estáticos</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="config">La configuración</h2>
+<p>El <code>next.config.ts</code> por defecto se sustituye por este, en el que cada opción está comentada:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>next.config.ts</span></div><pre><code>import type { NextConfig } from "next";
+
+// Si la web se publica en una subcarpeta (GitHub Pages), se indica aquí.
+// En local se deja vacío y la aplicación funciona en http://localhost:3000
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const nextConfig: NextConfig = {
+  output: "export", // genera HTML estático en la carpeta /out
+  basePath,
+  trailingSlash: true, // /rutas/uzturre/index.html, útil en GitHub Pages
+  images: { unoptimized: true }, // sin servidor de optimización de imágenes
+  agentRules: false, // no crear AGENTS.md (instrucciones para asistentes de IA)
+  experimental: { agentUpgrade: false },
+};
+
+export default nextConfig;</code></pre></div>
+<ul>
+  <li><strong><code>output: "export"</code></strong> hace que <code>next build</code> escriba HTML, CSS y JavaScript en la carpeta <code>out/</code>.</li>
+  <li><strong><code>basePath</code></strong> es la subcarpeta donde vivirá la web. En GitHub Pages la dirección es <code>usuario.github.io/repositorio/</code>; aquí, además, la app va en <code>/demo</code>.</li>
+  <li><strong><code>trailingSlash: true</code></strong> genera <code>rutas/uzturre/index.html</code> en lugar de <code>rutas/uzturre.html</code>, que GitHub Pages sirve sin problemas.</li>
+  <li><strong><code>images.unoptimized</code></strong> desactiva el optimizador de imágenes, que necesita un servidor.</li>
+</ul>
+
+<h2 id="compilar">Compilar para GitHub Pages</h2>
+<p>El valor de <code>basePath</code> se pasa con una variable de entorno solo al compilar para publicar, de modo que en local todo sigue funcionando en la raíz:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>Terminal (macOS / Linux)</span></div><pre><code>NEXT_PUBLIC_BASE_PATH=/tutorial-nextjs/demo npm run build</code></pre></div>
+<div class="codigo"><div class="codigo__cabecera"><span>Terminal (Windows PowerShell)</span></div><pre><code>$env:NEXT_PUBLIC_BASE_PATH="/tutorial-nextjs/demo"; npm run build</code></pre></div>
+<p>El resultado es una carpeta <code>out/</code> que ya no depende de Node.js:</p>
+<div class="arbol">out/
+├── index.html
+├── 404.html
+├── _next/                 <span class="com">← CSS, JavaScript y fuentes con nombres únicos</span>
+├── api/rutas.json
+├── etiquetas/…/index.html
+├── img/                   <span class="com">← copiado de public/</span>
+├── rutas/
+│   ├── index.html
+│   ├── uzturre/index.html
+│   └── …
+└── sobre/index.html</div>
+
+<h2 id="probar">Probar la versión exportada</h2>
+<p>Con la exportación estática, <code>npm start</code> ya no sirve. Next.js lo avisa y propone otra herramienta:</p>
+<div class="codigo codigo--terminal"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code><span class="prompt">$ </span><span class="orden">npm start</span>
+▲ Next.js 16.5.1
+- Local:         http://localhost:3000
+- Network:       http://169.254.0.21:3000
+✓ Ready in 131ms
+✓ Running next.config.ts took 49ms
+Error: "next start" does not work with "output: export" configuration. Use "npx serve@latest out" instead.</code></pre></div>
+<p>Para eso se añadió al <code>package.json</code> un script <code>preview</code> que sirve la carpeta <code>out/</code>:</p>
+<div class="codigo"><div class="codigo__cabecera"><span>Terminal</span></div><pre><code>npm run preview</code></pre></div>
+
+<h2 id="github-pages">Subir a GitHub Pages</h2>
+<ol class="pasos">
+  <li>Crear en GitHub un repositorio público llamado <code>tutorial-nextjs</code>.</li>
+  <li>Subir a la raíz los ficheros del tutorial (los <code>.html</code>, <code>css/</code>, <code>js/</code> e <code>img/</code>).</li>
+  <li>Subir el contenido de <code>out/</code> dentro de una carpeta <code>demo/</code>, y el código fuente, sin <code>node_modules</code> ni <code>out</code>, dentro de <code>codigo/</code>.</li>
+  <li>Añadir en la raíz un fichero vacío llamado <code>.nojekyll</code>. Sin él, GitHub Pages pasa la web por Jekyll, que ignora las carpetas que empiezan por guion bajo, y la carpeta <code>_next</code> no se publicaría (GitHub, s. f.).</li>
+  <li>En <strong>Settings → Pages</strong>, elegir <em>Deploy from a branch</em>, la rama <code>main</code> y la carpeta <code>/ (root)</code>.</li>
+  <li>Esperar uno o dos minutos y abrir <code>https://usuario.github.io/tutorial-nextjs/</code>.</li>
+</ol>
+<div class="nota nota--aviso">
+  <span class="nota__titulo">El detalle de .nojekyll</span>
+  <p>Es el fallo más habitual al publicar Next.js en GitHub Pages: el HTML carga, pero sin estilos ni interactividad, porque los ficheros de <code>_next/</code> responden con error 404.</p>
+</div>
+
+        <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
+        <footer class="pie">
+          <p>Tutorial de Next.js 16 · Desarrollo de Aplicaciones en Red · Grado en Ingeniería Informática (UNIR) · Yolanda Mintegui Soroa, 2026.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
