@@ -87,7 +87,7 @@ tags: [tolosa, monte, miradores]
 export function conBase(ruta: string): string {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${ruta}`;
 }</code></pre></div>
-<p>Este reparto sigue de cerca el patrón Modelo-Vista-Controlador, que separa la lógica de negocio, la de presentación y la de control (UNIR, s. f.-b). En la aplicación, el modelo son los ficheros de <code>contenido/</code> y las funciones de <code>lib/rutas.ts</code>; la vista, los componentes y las páginas que pintan esos datos; y el papel del controlador lo asume el enrutador de Next.js, que decide qué página responde a cada dirección según la estructura de carpetas de <code>app/</code>.</p>
+<p>Este reparto sigue de cerca el patrón Modelo-Vista-Controlador, que separa la lógica de negocio, la de presentación y la de control (UNIR, s. f.-b). La idea viene de Smalltalk-80, donde Krasner y Pope (1988) ya la describían como una forma de que la misma información pudiera mostrarse de varias maneras sin tocar el modelo, que es justo lo que pasa aquí con una ruta que aparece en la portada, en el listado y en su ficha. En la aplicación, el modelo son los ficheros de <code>contenido/</code> y las funciones de <code>lib/rutas.ts</code>; la vista, los componentes y las páginas que pintan esos datos; y el papel del controlador lo asume el enrutador de Next.js, que decide qué página responde a cada dirección según la estructura de carpetas de <code>app/</code>.</p>
 
 <h2 id="paso-4">Paso 4. Layout y componentes comunes</h2>
 <p>El layout raíz (<a href="rutas.html#layout">sección 5.1</a>) monta la cabecera, el pie y el botón de volver arriba. El pie es el componente más sencillo:</p>

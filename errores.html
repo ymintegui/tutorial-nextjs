@@ -91,7 +91,7 @@ Error: listen EADDRINUSE: address already in use :::3000</code></pre></div>
 <p><strong>Solución:</strong> renombrar la carpeta a <code>app/api/rutas.json/</code>. El fichero generado pasa a ser <code>out/api/rutas.json</code> y se sirve como JSON en cualquier alojamiento.</p>
 
 <h2 id="imagenes-basepath">Imágenes rotas al publicar en una subcarpeta</h2>
-<p><strong>Por qué se previno:</strong> con <code>basePath</code>, los enlaces de <code>Link</code> se corrigen solos, pero el atributo <code>src</code> de <code>next/image</code> no (Vercel, s. f.-f).</p>
+<p><strong>Por qué se previno:</strong> con <code>basePath</code>, los enlaces de <code>Link</code> se corrigen solos, pero el atributo <code>src</code> de <code>next/image</code> no (Vercel, s. f.-d).</p>
 <p><strong>Solución:</strong> la función <code>conBase()</code> de <code>lib/base.ts</code> antepone la subcarpeta a todas las imágenes.</p>
 
 <h2 id="tabla">Resumen</h2>

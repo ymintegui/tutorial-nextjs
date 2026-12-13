@@ -29,10 +29,10 @@
 
 <h2 id="componentes">Componentes en dos frases</h2>
 <p>Un componente de React es una función que recibe datos (<em>props</em>) y devuelve la interfaz en JSX. Se usa como si fuera una etiqueta HTML nueva: si existe la función <code>TarjetaRuta</code>, se puede escribir <code>&lt;TarjetaRuta ruta={r} /&gt;</code> tantas veces como haga falta (Meta Open Source, s. f.).</p>
-<p>La idea coincide con la programación orientada a componentes estudiada en la asignatura: un componente es una unidad de composición con una interfaz definida que puede desarrollarse y combinarse con otros de forma independiente (Universidad Internacional de La Rioja [UNIR], s. f.-a). En React, esa interfaz son las <em>props</em>. <code>TarjetaRuta</code> no sabe en qué página está; solo necesita recibir una ruta, y por eso se reutiliza igual en la portada, en el listado y en cada etiqueta.</p>
+<p>La idea coincide con la programación orientada a componentes estudiada en la asignatura: un componente es una unidad de composición con una interfaz definida que puede desarrollarse y combinarse con otros de forma independiente (Universidad Internacional de La Rioja [UNIR], s. f.-a), definición que el temario atribuye a Clemens Szyperski y que él mismo recoge en la segunda edición de su libro sobre software de componentes (Szyperski et al., 2002). En React, esa interfaz son las <em>props</em>. <code>TarjetaRuta</code> no sabe en qué página está; solo necesita recibir una ruta, y por eso se reutiliza igual en la portada, en el listado y en cada etiqueta.</p>
 
 <h2 id="servidor">Server Components (por defecto)</h2>
-<p>En la carpeta <code>app/</code>, <strong>todos los componentes son de servidor salvo que se diga lo contrario</strong> (Vercel, s. f.-e). Se ejecutan en el servidor, o una sola vez al compilar si la página es estática, y al navegador solo llega el HTML resultante. Por eso pueden:</p>
+<p>En la carpeta <code>app/</code>, <strong>todos los componentes son de servidor salvo que se diga lo contrario</strong> (Vercel, s. f.-c). Se ejecutan en el servidor, o una sola vez al compilar si la página es estática, y al navegador solo llega el HTML resultante. Por eso pueden:</p>
 <ul>
   <li>leer ficheros del disco con <code>fs</code>, como hace la aplicación de ejemplo con los textos en Markdown;</li>
   <li>consultar una base de datos o usar claves secretas sin exponerlas;</li>

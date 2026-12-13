@@ -200,7 +200,7 @@ export default function TarjetaRuta({ ruta }: { ruta: DatosTarjeta }) {
     &lt;/article&gt;
   );
 }</code></pre></div>
-<p>La función <code>conBase()</code> existe porque, cuando la web se publica en una subcarpeta (GitHub Pages), Next.js añade esa subcarpeta a los enlaces pero <strong>no</strong> a la ruta de las imágenes de <code>next/image</code>; la documentación indica que hay que añadirla a mano (Vercel, s. f.-f).</p>
+<p>La función <code>conBase()</code> existe porque, cuando la web se publica en una subcarpeta (GitHub Pages), Next.js añade esa subcarpeta a los enlaces pero <strong>no</strong> a la ruta de las imágenes de <code>next/image</code>; la documentación indica que hay que añadirla a mano (Vercel, s. f.-d).</p>
 
 <h2 id="otras-aplicaciones">Referenciar desde otras aplicaciones: Route Handlers</h2>
 <p>Para que otra aplicación (una app móvil, una hoja de cálculo o un script) use los datos, Next.js permite crear puntos de acceso HTTP con ficheros <code>route.ts</code>. Cada función exportada con el nombre de un método HTTP responde a ese método:</p>
@@ -214,8 +214,8 @@ export function GET() {
   const rutas = obtenerFichas();
   return Response.json({ total: rutas.length, rutas });
 }</code></pre></div>
-<p>Es el mismo modelo de mensajes del protocolo HTTP visto en la asignatura: el cliente envía una petición con un método, y <code>GET</code> es el que se usa para obtener un recurso (UNIR, s. f.-d). Visto desde la arquitectura orientada a servicios, la aplicación actúa como proveedora de un servicio que cualquier consumidor puede usar a través de la red sin conocer cómo está hecha por dentro (UNIR, s. f.-c).</p>
-<p>Con la exportación estática solo se admite <code>GET</code>, que se ejecuta una vez al compilar y se guarda como fichero (Vercel, s. f.-g). El resultado es un JSON con las seis rutas:</p>
+<p>Es el mismo modelo de mensajes del protocolo HTTP visto en la asignatura: el cliente envía una petición con un método, y <code>GET</code> es el que se usa para obtener un recurso (UNIR, s. f.-d). Visto desde la arquitectura orientada a servicios, la aplicación actúa como proveedora de un servicio que cualquier consumidor puede usar a través de la red sin conocer cómo está hecha por dentro (UNIR, s. f.-c). Encaja además con el estilo REST de Fielding (2000): cada ruta es un recurso con su propia dirección y la respuesta no depende de ninguna sesión previa.</p>
+<p>Con la exportación estática solo se admite <code>GET</code>, que se ejecuta una vez al compilar y se guarda como fichero (Vercel, s. f.-e). El resultado es un JSON con las seis rutas:</p>
 <figure>
   <img src="img/app-json.webp" alt="El navegador muestra el JSON con total 6 y la lista de rutas con slug, título, resumen y demás campos" width="1280" height="800" loading="lazy">
   <figcaption>Figura 5.3. Respuesta de <code>/api/rutas.json</code> en el navegador.</figcaption>

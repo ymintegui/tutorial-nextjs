@@ -68,6 +68,7 @@
 
 <h2 id="valoracion">Valoración</h2>
 <p>Para un blog sencillo, Jekyll sigue siendo más rápido de montar: no hay que compilar en local y GitHub Pages lo entiende sin configuración. Next.js compensa en cuanto la web necesita algo más que mostrar texto. En el ejemplo, el buscador instantáneo, las páginas de etiquetas generadas a partir de los datos y la API JSON habrían requerido en Jekyll código adicional o complementos, mientras que aquí salen del propio modelo del framework.</p>
+<p>Publicar el resultado como ficheros ya generados es, en el fondo, la arquitectura que Biilmann y Hawksworth (2019) llaman JAMstack: no hace falta un servidor web propio y basta con un alojamiento de ficheros estáticos como GitHub Pages. Es el mismo motivo por el que la Actividad 1 funcionaba con Jekyll, solo que aquí se gana la parte interactiva.</p>
 <p>Su principal inconveniente es la velocidad a la que cambia. Entre la guía en español usada como lectura complementaria, escrita en 2021 con el sistema <code>pages/</code>, y la versión 16.5 hay diferencias importantes: el App Router, los Server Components, <code>params</code> como promesa o el layout raíz obligatorio. Por eso conviene trabajar siempre con la documentación oficial de la versión instalada, que Next.js 16.5 incluye dentro de <code>node_modules/next/dist/docs</code>.</p>
 <p>Como resultado, la aplicación «Gipuzkoa a pie» queda preparada para crecer: añadir una ruta es añadir un fichero Markdown y una foto, y cambiar los ficheros por una base de datos solo afectaría a <code>lib/rutas.ts</code>.</p>
 

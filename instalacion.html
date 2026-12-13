@@ -96,7 +96,7 @@ gipuzkoa-a-pie-next@0.1.0 ~/act2-nextjs/gipuzkoa-a-pie-next
 <h3 id="variables-sistema">En el sistema</h3>
 <p>La única imprescindible es <code>PATH</code>, que permite escribir <code>node</code> y <code>npm</code> desde cualquier carpeta. El instalador la configura solo. Si después de instalar la terminal responde «no se reconoce el comando», casi siempre basta con cerrarla y abrir otra.</p>
 <h3 id="variables-proyecto">En el proyecto</h3>
-<p>Next.js lee variables de entorno de ficheros <code>.env</code> situados en la raíz del proyecto. Si una variable aparece en varios sitios, gana el primero de esta lista (Vercel, s. f.-c):</p>
+<p>Next.js lee variables de entorno de ficheros <code>.env</code> situados en la raíz del proyecto. Si una variable aparece en varios sitios, gana el primero de esta lista (Vercel, s. f.-b):</p>
 <ol>
   <li>Las variables ya definidas en el sistema (<code>process.env</code>).</li>
   <li><code>.env.development.local</code> o <code>.env.production.local</code>, según el modo.</li>
@@ -114,7 +114,7 @@ NEXT_PUBLIC_NOMBRE_SITIO="Gipuzkoa a pie"
 
 <h2 id="base-datos">¿Se precisa base de datos?</h2>
 <p><strong>No.</strong> Next.js no incluye ni exige ninguna base de datos. Las páginas pueden obtener sus datos de ficheros, de una API externa o de una base de datos, a elección del proyecto.</p>
-<p>Si se necesita una, se instala el cliente correspondiente (por ejemplo, <code>pg</code> para PostgreSQL o un ORM como Prisma) y se consulta desde un Server Component o un Route Handler. Como ese código se ejecuta en el servidor, las credenciales y las consultas no viajan al navegador (Vercel, s. f.-d). La dirección de conexión se guardaría en <code>.env.local</code> sin el prefijo <code>NEXT_PUBLIC_</code>.</p>
+<p>Si se necesita una, se instala el cliente correspondiente (por ejemplo, <code>pg</code> para PostgreSQL o un ORM como Prisma) y se consulta desde un Server Component o un Route Handler. Como ese código se ejecuta en el servidor, las credenciales y las consultas no viajan al navegador (Vercel, s. f.-c). La dirección de conexión se guardaría en <code>.env.local</code> sin el prefijo <code>NEXT_PUBLIC_</code>.</p>
 <p>La aplicación de ejemplo no usa base de datos: el contenido son seis ficheros Markdown, igual que en el blog de Jekyll. Así se puede publicar como web estática y gratuita.</p>
 
         <nav class="paginacion" id="paginacion" aria-label="Páginas anterior y siguiente"></nav>
